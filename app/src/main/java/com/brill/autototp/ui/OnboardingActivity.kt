@@ -22,7 +22,6 @@ class OnboardingActivity : AppCompatActivity() {
         if (!granted && requestedRuntimeNotifOnce &&
             !shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS)
         ) {
-            // Permission was permanently denied or blocked by system; open app notification settings.
             PermissionChecker.openAppNotificationSettings(this)
         }
         refreshPermissionUi()
@@ -34,6 +33,7 @@ class OnboardingActivity : AppCompatActivity() {
         manualReview = intent.getBooleanExtra(EXTRA_MANUAL_REVIEW, false)
         binding = ActivityOnboardingBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        applySafeSystemBarInsets(binding.contentRoot)
 
         setupActions()
         refreshPermissionUi()
@@ -78,16 +78,12 @@ class OnboardingActivity : AppCompatActivity() {
     private fun refreshPermissionUi() {
         val state = PermissionChecker.checkRequired(this)
 
-        binding.tvProgressBadge.text = if (state.allGranted) {
-            "已完成 3 / 3 项必需授权"
-        } else {
-            "已完成 ${state.grantedCount} / 3 项必需授权"
-        }
+        binding.tvProgressBadge.text = "已完成 ${state.grantedCount} / 3"
 
         // Step 1: POST_NOTIFICATIONS
         binding.tvPostNotifStatus.text = if (state.postNotifications) "✓ 已授权" else "○ 待授权"
         binding.btnGrantPostNotif.isEnabled = !state.postNotifications
-        binding.btnGrantPostNotif.text = if (state.postNotifications) "已完成" else "立即授权"
+        binding.btnGrantPostNotif.text = if (state.postNotifications) "已完成" else "去授权"
 
         // Step 2: Notification Listener
         binding.tvListenerStatus.text = if (state.notificationListener) "✓ 已开启" else "○ 待开启"
@@ -99,20 +95,16 @@ class OnboardingActivity : AppCompatActivity() {
         binding.btnGrantPromoted.isEnabled = !state.promotedNotifications
         binding.btnGrantPromoted.text = if (state.promotedNotifications) "已完成" else "去开启"
 
-        // Optional non-blocking Xposed tip
+        // Optional non-blocking Xposed status
         val hasXposed = XposedStatus.isModuleActive()
-        binding.tvXposedTipStatus.text = if (hasXposed) {
-            "● 已激活（系统框架重启后自动生效，无需每次 adb 解除）"
-        } else {
-            "○ 未激活（非必需；若已通过 adb 解除脱敏可跳过，或在 Vector 中勾选系统框架后重启）"
-        }
+        binding.tvXposedTipStatus.text = if (hasXposed) "● 已激活" else "○ 未激活（非必需）"
 
         // Bottom CTA
         binding.btnFinishOobe.isEnabled = state.allGranted
         binding.btnFinishOobe.text = when {
-            state.allGranted && manualReview -> "返回主页"
+            state.allGranted && manualReview -> "返回设置"
             state.allGranted -> "开始使用"
-            else -> "请先完成以上 3 项必需授权 (${state.grantedCount}/3)"
+            else -> "请先完成以上授权 (${state.grantedCount}/3)"
         }
     }
 

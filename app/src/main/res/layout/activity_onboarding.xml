@@ -6,36 +6,53 @@
     android:fillViewport="true">
 
     <LinearLayout
+        android:id="@+id/contentRoot"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingHorizontal="20dp"
-        android:paddingTop="56dp"
-        android:paddingBottom="36dp">
+        android:paddingHorizontal="16dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="28dp">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="欢迎使用 AutoTOTP"
-            android:textAppearance="?attr/textAppearanceHeadlineMedium"
-            android:textStyle="bold" />
-
-        <TextView
+        <!-- Status-bar-safe Breadcrumb Bar -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:alpha="0.75"
-            android:text="完成以下 3 项必需授权后，即可纯离线提取短信与邮件验证码，并在原生灵动岛胶囊静默显示。"
-            android:textAppearance="?attr/textAppearanceBodyMedium" />
+            android:layout_marginBottom="16dp"
+            android:gravity="center_vertical"
+            android:minHeight="36dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:alpha="0.6"
+                android:text="AutoTOTP"
+                android:textAppearance="?attr/textAppearanceLabelLarge" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:alpha="0.4"
+                android:paddingHorizontal="6dp"
+                android:text="/"
+                android:textAppearance="?attr/textAppearanceLabelLarge" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="权限引导"
+                android:textAppearance="?attr/textAppearanceLabelLarge"
+                android:textStyle="bold" />
+        </LinearLayout>
 
         <TextView
             android:id="@+id/tvProgressBadge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:layout_marginBottom="14dp"
-            android:text="已完成 0 / 3 项必需授权"
-            android:textAppearance="?attr/textAppearanceLabelLarge"
+            android:layout_marginBottom="12dp"
+            android:text="已完成 0 / 3"
+            android:textAppearance="?attr/textAppearanceTitleSmall"
             android:textStyle="bold" />
 
         <!-- Step 1: POST_NOTIFICATIONS -->
@@ -68,18 +85,10 @@
                         android:textStyle="bold" />
 
                     <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:alpha="0.72"
-                        android:text="用于在顶部原生灵动岛胶囊展示验证码"
-                        android:textAppearance="?attr/textAppearanceBodySmall" />
-
-                    <TextView
                         android:id="@+id/tvPostNotifStatus"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
+                        android:layout_marginTop="4dp"
                         android:text="○ 待授权"
                         android:textAppearance="?attr/textAppearanceLabelMedium" />
                 </LinearLayout>
@@ -89,7 +98,7 @@
                     style="@style/Widget.Material3.Button.TonalButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="立即授权" />
+                    android:text="去授权" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -123,18 +132,10 @@
                         android:textStyle="bold" />
 
                     <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:alpha="0.72"
-                        android:text="用于读取 Gmail 与 Google 短信验证码并自动清理原通知"
-                        android:textAppearance="?attr/textAppearanceBodySmall" />
-
-                    <TextView
                         android:id="@+id/tvListenerStatus"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
+                        android:layout_marginTop="4dp"
                         android:text="○ 待开启"
                         android:textAppearance="?attr/textAppearanceLabelMedium" />
                 </LinearLayout>
@@ -152,7 +153,7 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="14dp"
+            android:layout_marginBottom="12dp"
             app:cardCornerRadius="16dp"
             app:strokeWidth="1dp">
 
@@ -178,18 +179,10 @@
                         android:textStyle="bold" />
 
                     <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:alpha="0.72"
-                        android:text="允许发布系统级实时活动（Promoted Ongoing）灵动岛胶囊"
-                        android:textAppearance="?attr/textAppearanceBodySmall" />
-
-                    <TextView
                         android:id="@+id/tvPromotedStatus"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
+                        android:layout_marginTop="4dp"
                         android:text="○ 待开启"
                         android:textAppearance="?attr/textAppearanceLabelMedium" />
                 </LinearLayout>
@@ -203,7 +196,7 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Optional non-blocking Xposed tip -->
+        <!-- Optional non-blocking Xposed status -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -220,7 +213,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="可选增强 · Vector / Xposed 脱敏绕过"
+                    android:text="Vector / Xposed 脱敏绕过（可选）"
                     android:textAppearance="?attr/textAppearanceLabelLarge"
                     android:textStyle="bold" />
 
@@ -229,7 +222,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:alpha="0.75"
+                    android:alpha="0.72"
                     android:textAppearance="?attr/textAppearanceBodySmall" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -244,7 +237,7 @@
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:enabled="false"
-            android:text="请先完成以上 3 项必需授权 (0/3)" />
+            android:text="请先完成以上授权 (0/3)" />
 
     </LinearLayout>
 </ScrollView>

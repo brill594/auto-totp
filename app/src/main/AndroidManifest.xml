@@ -40,6 +40,11 @@
             android:exported="true"
             android:label="@string/app_name" />
 
+        <activity
+            android:name=".ui.DebugActivity"
+            android:exported="true"
+            android:label="@string/app_name" />
+
         <service
             android:name=".service.OtpNotificationListener"
             android:exported="true"
