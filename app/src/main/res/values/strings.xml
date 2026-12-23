@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AutoTOTP</string>
+    <string name="listener_label">AutoTOTP 验证码监听</string>
+    <string name="xposed_description">纯离线中英文验证码自动提取：解除系统敏感通知打码限制，自动复制并在原生灵动岛显示。</string>
+</resources>

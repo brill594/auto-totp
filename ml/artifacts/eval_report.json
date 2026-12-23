@@ -1,0 +1,1098 @@
+{
+  "schema_version": "v1_24f",
+  "feature_count": 24,
+  "feature_names": [
+    "length",
+    "isAllDigits",
+    "isSixDigits",
+    "isFourDigits",
+    "hasMixedAlphaNum",
+    "isSplitSixDigit",
+    "hasGPrefix",
+    "looksLikeYear",
+    "looksLikeHotline",
+    "hasStrongKeywordLeft",
+    "hasStrongKeywordRight",
+    "hasStrongKeywordGlobal",
+    "nearestStrongKeywordDistNorm",
+    "hasSupportingOtpCue",
+    "hasReplyConfirmCue",
+    "hasBracketAround",
+    "hasColonBefore",
+    "hasNegativePrefix",
+    "hasNegativeSuffix",
+    "hasNegativeMessageContext",
+    "hasPromoOrDeliveryOnly",
+    "isEmailSource",
+    "isSmsSource",
+    "relativePosition"
+  ],
+  "dataset": {
+    "total_messages": 7800,
+    "splits": {
+      "train": {
+        "total": 5070,
+        "positives": 2535,
+        "negatives": 2535,
+        "unique_template_families": 114,
+        "by_category": {
+          "neg_antifraud": 325,
+          "neg_bank_card_txn": 325,
+          "neg_en_ja_receipts_newsletters": 286,
+          "neg_express_pickup": 351,
+          "neg_misc_service": 260,
+          "neg_order_employee_ids": 312,
+          "neg_short_links_promo": 351,
+          "neg_telecom_bills": 325,
+          "pos_en_email_alnum": 234,
+          "pos_en_email_numeric": 364,
+          "pos_en_sms": 247,
+          "pos_ja_otp": 234,
+          "pos_mixed_bilingual": 221,
+          "pos_zh_email": 273,
+          "pos_zh_sms_app": 364,
+          "pos_zh_sms_bank": 364,
+          "pos_zh_sms_reply_confirm": 234
+        }
+      },
+      "val": {
+        "total": 1170,
+        "positives": 585,
+        "negatives": 585,
+        "unique_template_families": 34,
+        "by_category": {
+          "neg_antifraud": 75,
+          "neg_bank_card_txn": 75,
+          "neg_en_ja_receipts_newsletters": 66,
+          "neg_express_pickup": 81,
+          "neg_misc_service": 60,
+          "neg_order_employee_ids": 72,
+          "neg_short_links_promo": 81,
+          "neg_telecom_bills": 75,
+          "pos_en_email_alnum": 54,
+          "pos_en_email_numeric": 84,
+          "pos_en_sms": 57,
+          "pos_ja_otp": 54,
+          "pos_mixed_bilingual": 51,
+          "pos_zh_email": 63,
+          "pos_zh_sms_app": 84,
+          "pos_zh_sms_bank": 84,
+          "pos_zh_sms_reply_confirm": 54
+        }
+      },
+      "test": {
+        "total": 1560,
+        "positives": 780,
+        "negatives": 780,
+        "unique_template_families": 39,
+        "by_category": {
+          "neg_antifraud": 100,
+          "neg_bank_card_txn": 100,
+          "neg_en_ja_receipts_newsletters": 88,
+          "neg_express_pickup": 108,
+          "neg_misc_service": 80,
+          "neg_order_employee_ids": 96,
+          "neg_short_links_promo": 108,
+          "neg_telecom_bills": 100,
+          "pos_en_email_alnum": 72,
+          "pos_en_email_numeric": 112,
+          "pos_en_sms": 76,
+          "pos_ja_otp": 72,
+          "pos_mixed_bilingual": 68,
+          "pos_zh_email": 84,
+          "pos_zh_sms_app": 112,
+          "pos_zh_sms_bank": 112,
+          "pos_zh_sms_reply_confirm": 72
+        }
+      }
+    },
+    "template_family_leakage": {
+      "train_val_overlap": [],
+      "train_test_overlap": [],
+      "val_test_overlap": [],
+      "zero_leakage": true
+    }
+  },
+  "candidate_counts": {
+    "train": {
+      "total": 6822,
+      "positive": 2535,
+      "negative": 4287
+    },
+    "val": {
+      "total": 1675,
+      "positive": 585,
+      "negative": 1090
+    },
+    "test": {
+      "total": 2141,
+      "positive": 851,
+      "negative": 1290
+    }
+  },
+  "selected_model": "tiny_mlp",
+  "exported_model_path": "/Users/brilliant/repo/auto-totp/ml/artifacts/otp_scorer_model.json",
+  "exported_model_size_bytes": 6328,
+  "exported_model_size_kb": 6.18,
+  "latency": {
+    "python_us_per_candidate": 22.672,
+    "python_ms_per_candidate": 0.022672,
+    "benchmark_iterations": 2000
+  },
+  "training_wall_time_sec": 25.7,
+  "models": {
+    "heuristic_baseline": {
+      "model_type": "heuristic",
+      "val": {
+        "threshold": 0.62,
+        "message_level": {
+          "tp": 543,
+          "fp": 0,
+          "fn": 42,
+          "tn": 585,
+          "precision": 1.0,
+          "recall": 0.928205,
+          "f1": 0.962766,
+          "accuracy": 0.964103,
+          "stage1_recall": 1.0,
+          "overall_hard_negative_fpr": 0.0
+        },
+        "candidate_level": {
+          "tp": 543,
+          "fp": 0,
+          "fn": 42,
+          "tn": 1090,
+          "precision": 1.0,
+          "recall": 0.928205,
+          "f1": 0.962766,
+          "log_loss": 0.031631,
+          "roc_auc": 1.0
+        },
+        "hard_negative_fpr_by_category": {
+          "neg_antifraud": {
+            "total": 75,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_bank_card_txn": {
+            "total": 75,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_en_ja_receipts_newsletters": {
+            "total": 66,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_express_pickup": {
+            "total": 81,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_misc_service": {
+            "total": 60,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_order_employee_ids": {
+            "total": 72,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_short_links_promo": {
+            "total": 81,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_telecom_bills": {
+            "total": 75,
+            "false_positives": 0,
+            "fpr": 0.0
+          }
+        },
+        "positive_recall_by_category": {
+          "pos_en_email_alnum": {
+            "total": 54,
+            "extracted_exact": 54,
+            "recall": 1.0
+          },
+          "pos_en_email_numeric": {
+            "total": 84,
+            "extracted_exact": 42,
+            "recall": 0.5
+          },
+          "pos_en_sms": {
+            "total": 57,
+            "extracted_exact": 57,
+            "recall": 1.0
+          },
+          "pos_ja_otp": {
+            "total": 54,
+            "extracted_exact": 54,
+            "recall": 1.0
+          },
+          "pos_mixed_bilingual": {
+            "total": 51,
+            "extracted_exact": 51,
+            "recall": 1.0
+          },
+          "pos_zh_email": {
+            "total": 63,
+            "extracted_exact": 63,
+            "recall": 1.0
+          },
+          "pos_zh_sms_app": {
+            "total": 84,
+            "extracted_exact": 84,
+            "recall": 1.0
+          },
+          "pos_zh_sms_bank": {
+            "total": 84,
+            "extracted_exact": 84,
+            "recall": 1.0
+          },
+          "pos_zh_sms_reply_confirm": {
+            "total": 54,
+            "extracted_exact": 54,
+            "recall": 1.0
+          }
+        }
+      },
+      "test": {
+        "threshold": 0.62,
+        "message_level": {
+          "tp": 743,
+          "fp": 0,
+          "fn": 37,
+          "tn": 780,
+          "precision": 1.0,
+          "recall": 0.952564,
+          "f1": 0.975706,
+          "accuracy": 0.976282,
+          "stage1_recall": 1.0,
+          "overall_hard_negative_fpr": 0.0
+        },
+        "candidate_level": {
+          "tp": 814,
+          "fp": 0,
+          "fn": 37,
+          "tn": 1290,
+          "precision": 1.0,
+          "recall": 0.956522,
+          "f1": 0.977778,
+          "log_loss": 0.033469,
+          "roc_auc": 1.0
+        },
+        "hard_negative_fpr_by_category": {
+          "neg_antifraud": {
+            "total": 100,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_bank_card_txn": {
+            "total": 100,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_en_ja_receipts_newsletters": {
+            "total": 88,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_express_pickup": {
+            "total": 108,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_misc_service": {
+            "total": 80,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_order_employee_ids": {
+            "total": 96,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_short_links_promo": {
+            "total": 108,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_telecom_bills": {
+            "total": 100,
+            "false_positives": 0,
+            "fpr": 0.0
+          }
+        },
+        "positive_recall_by_category": {
+          "pos_en_email_alnum": {
+            "total": 72,
+            "extracted_exact": 72,
+            "recall": 1.0
+          },
+          "pos_en_email_numeric": {
+            "total": 112,
+            "extracted_exact": 75,
+            "recall": 0.669643
+          },
+          "pos_en_sms": {
+            "total": 76,
+            "extracted_exact": 76,
+            "recall": 1.0
+          },
+          "pos_ja_otp": {
+            "total": 72,
+            "extracted_exact": 72,
+            "recall": 1.0
+          },
+          "pos_mixed_bilingual": {
+            "total": 68,
+            "extracted_exact": 68,
+            "recall": 1.0
+          },
+          "pos_zh_email": {
+            "total": 84,
+            "extracted_exact": 84,
+            "recall": 1.0
+          },
+          "pos_zh_sms_app": {
+            "total": 112,
+            "extracted_exact": 112,
+            "recall": 1.0
+          },
+          "pos_zh_sms_bank": {
+            "total": 112,
+            "extracted_exact": 112,
+            "recall": 1.0
+          },
+          "pos_zh_sms_reply_confirm": {
+            "total": 72,
+            "extracted_exact": 72,
+            "recall": 1.0
+          }
+        }
+      }
+    },
+    "logistic_regression": {
+      "model_type": "logistic_regression",
+      "size_bytes": 1263,
+      "size_kb": 1.23,
+      "latency": {
+        "python_us_per_candidate": 1.967,
+        "python_ms_per_candidate": 0.001967,
+        "benchmark_iterations": 1000
+      },
+      "val": {
+        "threshold": 0.55,
+        "message_level": {
+          "tp": 543,
+          "fp": 0,
+          "fn": 42,
+          "tn": 585,
+          "precision": 1.0,
+          "recall": 0.928205,
+          "f1": 0.962766,
+          "accuracy": 0.964103,
+          "stage1_recall": 1.0,
+          "overall_hard_negative_fpr": 0.0
+        },
+        "candidate_level": {
+          "tp": 543,
+          "fp": 0,
+          "fn": 42,
+          "tn": 1090,
+          "precision": 1.0,
+          "recall": 0.928205,
+          "f1": 0.962766,
+          "log_loss": 0.072961,
+          "roc_auc": 0.997234
+        },
+        "hard_negative_fpr_by_category": {
+          "neg_antifraud": {
+            "total": 75,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_bank_card_txn": {
+            "total": 75,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_en_ja_receipts_newsletters": {
+            "total": 66,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_express_pickup": {
+            "total": 81,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_misc_service": {
+            "total": 60,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_order_employee_ids": {
+            "total": 72,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_short_links_promo": {
+            "total": 81,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_telecom_bills": {
+            "total": 75,
+            "false_positives": 0,
+            "fpr": 0.0
+          }
+        },
+        "positive_recall_by_category": {
+          "pos_en_email_alnum": {
+            "total": 54,
+            "extracted_exact": 54,
+            "recall": 1.0
+          },
+          "pos_en_email_numeric": {
+            "total": 84,
+            "extracted_exact": 42,
+            "recall": 0.5
+          },
+          "pos_en_sms": {
+            "total": 57,
+            "extracted_exact": 57,
+            "recall": 1.0
+          },
+          "pos_ja_otp": {
+            "total": 54,
+            "extracted_exact": 54,
+            "recall": 1.0
+          },
+          "pos_mixed_bilingual": {
+            "total": 51,
+            "extracted_exact": 51,
+            "recall": 1.0
+          },
+          "pos_zh_email": {
+            "total": 63,
+            "extracted_exact": 63,
+            "recall": 1.0
+          },
+          "pos_zh_sms_app": {
+            "total": 84,
+            "extracted_exact": 84,
+            "recall": 1.0
+          },
+          "pos_zh_sms_bank": {
+            "total": 84,
+            "extracted_exact": 84,
+            "recall": 1.0
+          },
+          "pos_zh_sms_reply_confirm": {
+            "total": 54,
+            "extracted_exact": 54,
+            "recall": 1.0
+          }
+        }
+      },
+      "test": {
+        "threshold": 0.55,
+        "message_level": {
+          "tp": 743,
+          "fp": 0,
+          "fn": 37,
+          "tn": 780,
+          "precision": 1.0,
+          "recall": 0.952564,
+          "f1": 0.975706,
+          "accuracy": 0.976282,
+          "stage1_recall": 1.0,
+          "overall_hard_negative_fpr": 0.0
+        },
+        "candidate_level": {
+          "tp": 780,
+          "fp": 0,
+          "fn": 71,
+          "tn": 1290,
+          "precision": 1.0,
+          "recall": 0.916569,
+          "f1": 0.956468,
+          "log_loss": 0.050596,
+          "roc_auc": 1.0
+        },
+        "hard_negative_fpr_by_category": {
+          "neg_antifraud": {
+            "total": 100,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_bank_card_txn": {
+            "total": 100,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_en_ja_receipts_newsletters": {
+            "total": 88,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_express_pickup": {
+            "total": 108,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_misc_service": {
+            "total": 80,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_order_employee_ids": {
+            "total": 96,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_short_links_promo": {
+            "total": 108,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_telecom_bills": {
+            "total": 100,
+            "false_positives": 0,
+            "fpr": 0.0
+          }
+        },
+        "positive_recall_by_category": {
+          "pos_en_email_alnum": {
+            "total": 72,
+            "extracted_exact": 72,
+            "recall": 1.0
+          },
+          "pos_en_email_numeric": {
+            "total": 112,
+            "extracted_exact": 75,
+            "recall": 0.669643
+          },
+          "pos_en_sms": {
+            "total": 76,
+            "extracted_exact": 76,
+            "recall": 1.0
+          },
+          "pos_ja_otp": {
+            "total": 72,
+            "extracted_exact": 72,
+            "recall": 1.0
+          },
+          "pos_mixed_bilingual": {
+            "total": 68,
+            "extracted_exact": 68,
+            "recall": 1.0
+          },
+          "pos_zh_email": {
+            "total": 84,
+            "extracted_exact": 84,
+            "recall": 1.0
+          },
+          "pos_zh_sms_app": {
+            "total": 112,
+            "extracted_exact": 112,
+            "recall": 1.0
+          },
+          "pos_zh_sms_bank": {
+            "total": 112,
+            "extracted_exact": 112,
+            "recall": 1.0
+          },
+          "pos_zh_sms_reply_confirm": {
+            "total": 72,
+            "extracted_exact": 72,
+            "recall": 1.0
+          }
+        }
+      }
+    },
+    "gbdt": {
+      "model_type": "gbdt",
+      "size_bytes": 17683,
+      "size_kb": 17.27,
+      "latency": {
+        "python_us_per_candidate": 13.079,
+        "python_ms_per_candidate": 0.013079,
+        "benchmark_iterations": 1000
+      },
+      "val": {
+        "threshold": 0.26,
+        "message_level": {
+          "tp": 585,
+          "fp": 0,
+          "fn": 0,
+          "tn": 585,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "stage1_recall": 1.0,
+          "overall_hard_negative_fpr": 0.0
+        },
+        "candidate_level": {
+          "tp": 585,
+          "fp": 0,
+          "fn": 0,
+          "tn": 1090,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "log_loss": 0.04328,
+          "roc_auc": 1.0
+        },
+        "hard_negative_fpr_by_category": {
+          "neg_antifraud": {
+            "total": 75,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_bank_card_txn": {
+            "total": 75,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_en_ja_receipts_newsletters": {
+            "total": 66,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_express_pickup": {
+            "total": 81,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_misc_service": {
+            "total": 60,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_order_employee_ids": {
+            "total": 72,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_short_links_promo": {
+            "total": 81,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_telecom_bills": {
+            "total": 75,
+            "false_positives": 0,
+            "fpr": 0.0
+          }
+        },
+        "positive_recall_by_category": {
+          "pos_en_email_alnum": {
+            "total": 54,
+            "extracted_exact": 54,
+            "recall": 1.0
+          },
+          "pos_en_email_numeric": {
+            "total": 84,
+            "extracted_exact": 84,
+            "recall": 1.0
+          },
+          "pos_en_sms": {
+            "total": 57,
+            "extracted_exact": 57,
+            "recall": 1.0
+          },
+          "pos_ja_otp": {
+            "total": 54,
+            "extracted_exact": 54,
+            "recall": 1.0
+          },
+          "pos_mixed_bilingual": {
+            "total": 51,
+            "extracted_exact": 51,
+            "recall": 1.0
+          },
+          "pos_zh_email": {
+            "total": 63,
+            "extracted_exact": 63,
+            "recall": 1.0
+          },
+          "pos_zh_sms_app": {
+            "total": 84,
+            "extracted_exact": 84,
+            "recall": 1.0
+          },
+          "pos_zh_sms_bank": {
+            "total": 84,
+            "extracted_exact": 84,
+            "recall": 1.0
+          },
+          "pos_zh_sms_reply_confirm": {
+            "total": 54,
+            "extracted_exact": 54,
+            "recall": 1.0
+          }
+        }
+      },
+      "test": {
+        "threshold": 0.26,
+        "message_level": {
+          "tp": 780,
+          "fp": 33,
+          "fn": 0,
+          "tn": 747,
+          "precision": 0.95941,
+          "recall": 1.0,
+          "f1": 0.979284,
+          "accuracy": 0.978846,
+          "stage1_recall": 1.0,
+          "overall_hard_negative_fpr": 0.042308
+        },
+        "candidate_level": {
+          "tp": 851,
+          "fp": 33,
+          "fn": 0,
+          "tn": 1257,
+          "precision": 0.96267,
+          "recall": 1.0,
+          "f1": 0.98098,
+          "log_loss": 0.037638,
+          "roc_auc": 0.99997
+        },
+        "hard_negative_fpr_by_category": {
+          "neg_antifraud": {
+            "total": 100,
+            "false_positives": 33,
+            "fpr": 0.33
+          },
+          "neg_bank_card_txn": {
+            "total": 100,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_en_ja_receipts_newsletters": {
+            "total": 88,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_express_pickup": {
+            "total": 108,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_misc_service": {
+            "total": 80,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_order_employee_ids": {
+            "total": 96,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_short_links_promo": {
+            "total": 108,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_telecom_bills": {
+            "total": 100,
+            "false_positives": 0,
+            "fpr": 0.0
+          }
+        },
+        "positive_recall_by_category": {
+          "pos_en_email_alnum": {
+            "total": 72,
+            "extracted_exact": 72,
+            "recall": 1.0
+          },
+          "pos_en_email_numeric": {
+            "total": 112,
+            "extracted_exact": 112,
+            "recall": 1.0
+          },
+          "pos_en_sms": {
+            "total": 76,
+            "extracted_exact": 76,
+            "recall": 1.0
+          },
+          "pos_ja_otp": {
+            "total": 72,
+            "extracted_exact": 72,
+            "recall": 1.0
+          },
+          "pos_mixed_bilingual": {
+            "total": 68,
+            "extracted_exact": 68,
+            "recall": 1.0
+          },
+          "pos_zh_email": {
+            "total": 84,
+            "extracted_exact": 84,
+            "recall": 1.0
+          },
+          "pos_zh_sms_app": {
+            "total": 112,
+            "extracted_exact": 112,
+            "recall": 1.0
+          },
+          "pos_zh_sms_bank": {
+            "total": 112,
+            "extracted_exact": 112,
+            "recall": 1.0
+          },
+          "pos_zh_sms_reply_confirm": {
+            "total": 72,
+            "extracted_exact": 72,
+            "recall": 1.0
+          }
+        }
+      }
+    },
+    "tiny_mlp": {
+      "model_type": "mlp",
+      "size_bytes": 6328,
+      "size_kb": 6.18,
+      "latency": {
+        "python_us_per_candidate": 22.629,
+        "python_ms_per_candidate": 0.022629,
+        "benchmark_iterations": 1000
+      },
+      "val": {
+        "threshold": 0.51,
+        "message_level": {
+          "tp": 585,
+          "fp": 0,
+          "fn": 0,
+          "tn": 585,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "stage1_recall": 1.0,
+          "overall_hard_negative_fpr": 0.0
+        },
+        "candidate_level": {
+          "tp": 585,
+          "fp": 0,
+          "fn": 0,
+          "tn": 1090,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "log_loss": 0.026352,
+          "roc_auc": 1.0
+        },
+        "hard_negative_fpr_by_category": {
+          "neg_antifraud": {
+            "total": 75,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_bank_card_txn": {
+            "total": 75,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_en_ja_receipts_newsletters": {
+            "total": 66,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_express_pickup": {
+            "total": 81,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_misc_service": {
+            "total": 60,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_order_employee_ids": {
+            "total": 72,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_short_links_promo": {
+            "total": 81,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_telecom_bills": {
+            "total": 75,
+            "false_positives": 0,
+            "fpr": 0.0
+          }
+        },
+        "positive_recall_by_category": {
+          "pos_en_email_alnum": {
+            "total": 54,
+            "extracted_exact": 54,
+            "recall": 1.0
+          },
+          "pos_en_email_numeric": {
+            "total": 84,
+            "extracted_exact": 84,
+            "recall": 1.0
+          },
+          "pos_en_sms": {
+            "total": 57,
+            "extracted_exact": 57,
+            "recall": 1.0
+          },
+          "pos_ja_otp": {
+            "total": 54,
+            "extracted_exact": 54,
+            "recall": 1.0
+          },
+          "pos_mixed_bilingual": {
+            "total": 51,
+            "extracted_exact": 51,
+            "recall": 1.0
+          },
+          "pos_zh_email": {
+            "total": 63,
+            "extracted_exact": 63,
+            "recall": 1.0
+          },
+          "pos_zh_sms_app": {
+            "total": 84,
+            "extracted_exact": 84,
+            "recall": 1.0
+          },
+          "pos_zh_sms_bank": {
+            "total": 84,
+            "extracted_exact": 84,
+            "recall": 1.0
+          },
+          "pos_zh_sms_reply_confirm": {
+            "total": 54,
+            "extracted_exact": 54,
+            "recall": 1.0
+          }
+        }
+      },
+      "test": {
+        "threshold": 0.51,
+        "message_level": {
+          "tp": 770,
+          "fp": 0,
+          "fn": 10,
+          "tn": 780,
+          "precision": 1.0,
+          "recall": 0.987179,
+          "f1": 0.993548,
+          "accuracy": 0.99359,
+          "stage1_recall": 1.0,
+          "overall_hard_negative_fpr": 0.0
+        },
+        "candidate_level": {
+          "tp": 841,
+          "fp": 0,
+          "fn": 10,
+          "tn": 1290,
+          "precision": 1.0,
+          "recall": 0.988249,
+          "f1": 0.99409,
+          "log_loss": 0.029967,
+          "roc_auc": 1.0
+        },
+        "hard_negative_fpr_by_category": {
+          "neg_antifraud": {
+            "total": 100,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_bank_card_txn": {
+            "total": 100,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_en_ja_receipts_newsletters": {
+            "total": 88,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_express_pickup": {
+            "total": 108,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_misc_service": {
+            "total": 80,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_order_employee_ids": {
+            "total": 96,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_short_links_promo": {
+            "total": 108,
+            "false_positives": 0,
+            "fpr": 0.0
+          },
+          "neg_telecom_bills": {
+            "total": 100,
+            "false_positives": 0,
+            "fpr": 0.0
+          }
+        },
+        "positive_recall_by_category": {
+          "pos_en_email_alnum": {
+            "total": 72,
+            "extracted_exact": 72,
+            "recall": 1.0
+          },
+          "pos_en_email_numeric": {
+            "total": 112,
+            "extracted_exact": 102,
+            "recall": 0.910714
+          },
+          "pos_en_sms": {
+            "total": 76,
+            "extracted_exact": 76,
+            "recall": 1.0
+          },
+          "pos_ja_otp": {
+            "total": 72,
+            "extracted_exact": 72,
+            "recall": 1.0
+          },
+          "pos_mixed_bilingual": {
+            "total": 68,
+            "extracted_exact": 68,
+            "recall": 1.0
+          },
+          "pos_zh_email": {
+            "total": 84,
+            "extracted_exact": 84,
+            "recall": 1.0
+          },
+          "pos_zh_sms_app": {
+            "total": 112,
+            "extracted_exact": 112,
+            "recall": 1.0
+          },
+          "pos_zh_sms_bank": {
+            "total": 112,
+            "extracted_exact": 112,
+            "recall": 1.0
+          },
+          "pos_zh_sms_reply_confirm": {
+            "total": 72,
+            "extracted_exact": 72,
+            "recall": 1.0
+          }
+        }
+      }
+    }
+  }
+}

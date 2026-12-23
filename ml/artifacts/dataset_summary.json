@@ -1,0 +1,86 @@
+{
+  "total_messages": 7800,
+  "splits": {
+    "train": {
+      "total": 5070,
+      "positives": 2535,
+      "negatives": 2535,
+      "unique_template_families": 114,
+      "by_category": {
+        "neg_antifraud": 325,
+        "neg_bank_card_txn": 325,
+        "neg_en_ja_receipts_newsletters": 286,
+        "neg_express_pickup": 351,
+        "neg_misc_service": 260,
+        "neg_order_employee_ids": 312,
+        "neg_short_links_promo": 351,
+        "neg_telecom_bills": 325,
+        "pos_en_email_alnum": 234,
+        "pos_en_email_numeric": 364,
+        "pos_en_sms": 247,
+        "pos_ja_otp": 234,
+        "pos_mixed_bilingual": 221,
+        "pos_zh_email": 273,
+        "pos_zh_sms_app": 364,
+        "pos_zh_sms_bank": 364,
+        "pos_zh_sms_reply_confirm": 234
+      }
+    },
+    "val": {
+      "total": 1170,
+      "positives": 585,
+      "negatives": 585,
+      "unique_template_families": 34,
+      "by_category": {
+        "neg_antifraud": 75,
+        "neg_bank_card_txn": 75,
+        "neg_en_ja_receipts_newsletters": 66,
+        "neg_express_pickup": 81,
+        "neg_misc_service": 60,
+        "neg_order_employee_ids": 72,
+        "neg_short_links_promo": 81,
+        "neg_telecom_bills": 75,
+        "pos_en_email_alnum": 54,
+        "pos_en_email_numeric": 84,
+        "pos_en_sms": 57,
+        "pos_ja_otp": 54,
+        "pos_mixed_bilingual": 51,
+        "pos_zh_email": 63,
+        "pos_zh_sms_app": 84,
+        "pos_zh_sms_bank": 84,
+        "pos_zh_sms_reply_confirm": 54
+      }
+    },
+    "test": {
+      "total": 1560,
+      "positives": 780,
+      "negatives": 780,
+      "unique_template_families": 39,
+      "by_category": {
+        "neg_antifraud": 100,
+        "neg_bank_card_txn": 100,
+        "neg_en_ja_receipts_newsletters": 88,
+        "neg_express_pickup": 108,
+        "neg_misc_service": 80,
+        "neg_order_employee_ids": 96,
+        "neg_short_links_promo": 108,
+        "neg_telecom_bills": 100,
+        "pos_en_email_alnum": 72,
+        "pos_en_email_numeric": 112,
+        "pos_en_sms": 76,
+        "pos_ja_otp": 72,
+        "pos_mixed_bilingual": 68,
+        "pos_zh_email": 84,
+        "pos_zh_sms_app": 112,
+        "pos_zh_sms_bank": 112,
+        "pos_zh_sms_reply_confirm": 72
+      }
+    }
+  },
+  "template_family_leakage": {
+    "train_val_overlap": [],
+    "train_test_overlap": [],
+    "val_test_overlap": [],
+    "zero_leakage": true
+  }
+}

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
+
+    <application
+        android:name=".AutoTotpApp"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AutoTotp">
+
+        <!-- Vector / LSPosed Xposed module metadata -->
+        <meta-data
+            android:name="xposedmodule"
+            android:value="true" />
+        <meta-data
+            android:name="xposeddescription"
+            android:value="@string/xposed_description" />
+        <meta-data
+            android:name="xposedminversion"
+            android:value="82" />
+        <meta-data
+            android:name="xposedscope"
+            android:resource="@array/xposed_scope" />
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".ui.OnboardingActivity"
+            android:exported="true"
+            android:label="@string/app_name" />
+
+        <service
+            android:name=".service.OtpNotificationListener"
+            android:exported="true"
+            android:label="@string/listener_label"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <receiver
+            android:name=".capsule.CapsuleActionReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.brill.autototp.ACTION_COPY_CODE" />
+                <action android:name="com.brill.autototp.ACTION_DISMISS_CAPSULE" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".service.DebugTestReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.brill.autototp.DEBUG_SIMULATE" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>
