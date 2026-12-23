@@ -1,7 +1,20 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
 }
+
+val localProps = Properties().apply {
+    val f = rootProject.file("local.properties")
+    if (f.isFile) {
+        f.inputStream().use { load(it) }
+    }
+}
+
+fun signingProp(name: String): String? =
+    localProps.getProperty(name)?.takeIf { it.isNotBlank() }
+        ?: System.getenv(name)?.takeIf { it.isNotBlank() }
 
 android {
     namespace = "com.brill.autototp"
@@ -15,6 +28,26 @@ android {
         versionName = "0.1.0"
     }
 
+    val releaseStoreFile = signingProp("RELEASE_STORE_FILE")
+    val releaseStorePassword = signingProp("RELEASE_STORE_PASSWORD")
+    val releaseKeyAlias = signingProp("RELEASE_KEY_ALIAS")
+    val releaseKeyPassword = signingProp("RELEASE_KEY_PASSWORD")
+    val hasReleaseSigning = releaseStoreFile != null &&
+        releaseStorePassword != null &&
+        releaseKeyAlias != null &&
+        releaseKeyPassword != null
+
+    signingConfigs {
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = file(releaseStoreFile!!)
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
@@ -22,6 +55,9 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
 
