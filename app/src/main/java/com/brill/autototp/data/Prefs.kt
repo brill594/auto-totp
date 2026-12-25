@@ -29,6 +29,10 @@ class Prefs(context: Context) {
         get() = sp.getBoolean(KEY_AUTO_DISMISS_SOURCE, true)
         set(value) = sp.edit().putBoolean(KEY_AUTO_DISMISS_SOURCE, value).apply()
 
+    var autoMarkAsRead: Boolean
+        get() = sp.getBoolean(KEY_AUTO_MARK_AS_READ, true)
+        set(value) = sp.edit().putBoolean(KEY_AUTO_MARK_AS_READ, value).apply()
+
     var showLiveCapsule: Boolean
         get() = sp.getBoolean(KEY_SHOW_CAPSULE, true)
         set(value) = sp.edit().putBoolean(KEY_SHOW_CAPSULE, value).apply()
@@ -81,6 +85,7 @@ class Prefs(context: Context) {
         private const val KEY_MONITOR_SMS = "monitor_sms"
         private const val KEY_AUTO_COPY = "auto_copy"
         private const val KEY_AUTO_DISMISS_SOURCE = "auto_dismiss_source"
+        private const val KEY_AUTO_MARK_AS_READ = "auto_mark_as_read"
         private const val KEY_SHOW_CAPSULE = "show_capsule"
         private const val KEY_OOBE_COMPLETED = "oobe_completed"
         private const val KEY_CAPSULE_TIMEOUT_SEC = "capsule_timeout_sec"

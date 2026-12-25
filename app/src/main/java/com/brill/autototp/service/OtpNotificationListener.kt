@@ -176,6 +176,7 @@ internal object NotificationDismissPlanner {
 class OtpNotificationListener : NotificationListenerService() {
 
     private val handler = Handler(Looper.getMainLooper())
+    private val recentlyMarkedReadMs = LinkedHashMap<String, Long>()
 
     override fun onListenerConnected() {
         super.onListenerConnected()
@@ -210,19 +211,127 @@ class OtpNotificationListener : NotificationListenerService() {
             TAG,
             "Notification from $pkg summary=$isSummary group=${sbn.groupKey} extracted=${result?.code} conf=${result?.confidence}"
         )
-        if (result != null && prefs.autoDismissSourceNotification) {
+        if (result != null) {
             val triggerKey = sbn.key
             val triggerGroupKey = sbn.groupKey
             val extractedCode = result.code
-            handler.postDelayed({
-                dismissMatchingNotifications(
-                    triggerKey = triggerKey,
-                    triggerPkg = pkg,
-                    triggerGroupKey = triggerGroupKey,
-                    triggerIsSummary = isSummary,
-                    extractedCode = extractedCode
-                )
-            }, DISMISS_DELAY_MS)
+            val shouldMarkRead = prefs.autoMarkAsRead
+            val shouldDismiss = prefs.autoDismissSourceNotification
+
+            if (shouldMarkRead) {
+                val inboxLineCount = notification.extras
+                    ?.getCharSequenceArray(Notification.EXTRA_TEXT_LINES)
+                    ?.count { !it.isNullOrBlank() } ?: 0
+                val summaryTitle = notification.extras
+                    ?.getCharSequence(Notification.EXTRA_TITLE)
+                    ?.toString()
+                    .orEmpty()
+
+                if (!isSummary) {
+                    markChildAsReadIfNeeded(sbn, pkg, extractedCode)
+                } else {
+                    handler.postDelayed({
+                        markSummaryResolvedTargetsAsRead(
+                            triggerKey = triggerKey,
+                            triggerPkg = pkg,
+                            triggerGroupKey = triggerGroupKey,
+                            triggerInboxLineCount = inboxLineCount,
+                            triggerSummaryTitle = summaryTitle,
+                            extractedCode = extractedCode
+                        )
+                    }, SUMMARY_MARK_READ_DELAY_MS)
+                }
+            }
+
+            if (shouldDismiss) {
+                val dismissDelay = if (shouldMarkRead) {
+                    DISMISS_AFTER_MARK_READ_DELAY_MS
+                } else {
+                    DISMISS_DELAY_MS
+                }
+                handler.postDelayed({
+                    dismissMatchingNotifications(
+                        triggerKey = triggerKey,
+                        triggerPkg = pkg,
+                        triggerGroupKey = triggerGroupKey,
+                        triggerIsSummary = isSummary,
+                        extractedCode = extractedCode
+                    )
+                }, dismissDelay)
+            }
+        }
+    }
+
+    private fun markChildAsReadIfNeeded(sbn: StatusBarNotification, pkg: String, code: String) {
+        val dedupKey = "$pkg|$code"
+        if (wasRecentlyMarkedRead(dedupKey)) return
+        if (NotificationActionHelper.invokeMarkAsRead(sbn)) {
+            recordMarkedRead(dedupKey)
+        }
+    }
+
+    private fun markSummaryResolvedTargetsAsRead(
+        triggerKey: String,
+        triggerPkg: String,
+        triggerGroupKey: String?,
+        triggerInboxLineCount: Int,
+        triggerSummaryTitle: String,
+        extractedCode: String
+    ) {
+        val dedupKey = "$triggerPkg|$extractedCode"
+        if (wasRecentlyMarkedRead(dedupKey)) return
+
+        val activeList = try {
+            activeNotifications?.toList().orEmpty()
+        } catch (_: Throwable) {
+            emptyList()
+        }
+        val snapshots = activeList
+            .filter { it.packageName == triggerPkg }
+            .map { toSnapshot(it) }
+
+        val targetKeys = NotificationActionHelper.planMarkAsReadTargetKeys(
+            triggerKey = triggerKey,
+            triggerPkg = triggerPkg,
+            triggerGroupKey = triggerGroupKey,
+            triggerIsSummary = true,
+            triggerInboxLineCount = triggerInboxLineCount,
+            triggerSummaryTitle = triggerSummaryTitle,
+            extractedCode = extractedCode,
+            activeNotifications = snapshots
+        )
+        if (targetKeys.isEmpty()) return
+
+        val byKey = activeList.associateBy { it.key }
+        var markedAny = false
+        for (key in targetKeys) {
+            val targetSbn = byKey[key] ?: continue
+            if (NotificationActionHelper.invokeMarkAsRead(targetSbn)) {
+                markedAny = true
+            }
+        }
+        if (markedAny) {
+            recordMarkedRead(dedupKey)
+        }
+    }
+
+    private fun wasRecentlyMarkedRead(dedupKey: String): Boolean {
+        val now = System.currentTimeMillis()
+        val prev = recentlyMarkedReadMs[dedupKey] ?: return false
+        return (now - prev) < MARK_READ_DEDUP_WINDOW_MS
+    }
+
+    private fun recordMarkedRead(dedupKey: String) {
+        val now = System.currentTimeMillis()
+        recentlyMarkedReadMs[dedupKey] = now
+        if (recentlyMarkedReadMs.size > 32) {
+            val iter = recentlyMarkedReadMs.entries.iterator()
+            while (iter.hasNext() && recentlyMarkedReadMs.size > 16) {
+                val entry = iter.next()
+                if ((now - entry.value) >= MARK_READ_DEDUP_WINDOW_MS) {
+                    iter.remove()
+                }
+            }
         }
     }
 
@@ -268,18 +377,20 @@ class OtpNotificationListener : NotificationListenerService() {
 
         return current
             .filter { it.packageName == pkg }
-            .map { sbn ->
-                val notif = sbn.notification
-                val isSummary = notif != null && (notif.flags and Notification.FLAG_GROUP_SUMMARY) != 0
-                val text = if (notif != null) flattenSearchableText(notif, isSummary) else ""
-                ActiveNotifSnapshot(
-                    key = sbn.key,
-                    packageName = sbn.packageName,
-                    groupKey = sbn.groupKey,
-                    isGroupSummary = isSummary,
-                    searchableText = text
-                )
-            }
+            .map { toSnapshot(it) }
+    }
+
+    private fun toSnapshot(sbn: StatusBarNotification): ActiveNotifSnapshot {
+        val notif = sbn.notification
+        val isSummary = notif != null && (notif.flags and Notification.FLAG_GROUP_SUMMARY) != 0
+        val text = if (notif != null) flattenSearchableText(notif, isSummary) else ""
+        return ActiveNotifSnapshot(
+            key = sbn.key,
+            packageName = sbn.packageName,
+            groupKey = sbn.groupKey,
+            isGroupSummary = isSummary,
+            searchableText = text
+        )
     }
 
     private fun flattenSearchableText(notification: Notification, isSummary: Boolean): String {
@@ -370,6 +481,9 @@ class OtpNotificationListener : NotificationListenerService() {
 
     companion object {
         private const val TAG = "AutoTotpListener"
+        private const val SUMMARY_MARK_READ_DELAY_MS = 250L
         private const val DISMISS_DELAY_MS = 350L
+        private const val DISMISS_AFTER_MARK_READ_DELAY_MS = 850L
+        private const val MARK_READ_DEDUP_WINDOW_MS = 15_000L
     }
 }

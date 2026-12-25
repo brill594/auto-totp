@@ -101,6 +101,9 @@ class MainActivity : AppCompatActivity() {
         binding.swShowCapsule.isChecked = prefs.showLiveCapsule
         binding.swShowCapsule.setOnCheckedChangeListener { _, checked -> prefs.showLiveCapsule = checked }
 
+        binding.swAutoMarkRead.isChecked = prefs.autoMarkAsRead
+        binding.swAutoMarkRead.setOnCheckedChangeListener { _, checked -> prefs.autoMarkAsRead = checked }
+
         binding.swAutoDismissSource.isChecked = prefs.autoDismissSourceNotification
         binding.swAutoDismissSource.setOnCheckedChangeListener { _, checked ->
             prefs.autoDismissSourceNotification = checked

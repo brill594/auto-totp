@@ -93,6 +93,12 @@
                     android:text="灵动岛胶囊显示" />
 
                 <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/swAutoMarkRead"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="自动标记已读" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/swAutoDismissSource"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
