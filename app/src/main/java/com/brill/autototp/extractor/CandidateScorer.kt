@@ -29,9 +29,15 @@ class HeuristicCandidateScorer(
         if (f.hasNegativeSuffix) return 0.02f
         if (f.hasPromoOrDeliveryOnly && !f.hasReplyConfirmCue) return 0.02f
 
-        // Mixed alphanumeric codes MUST have close OTP context to avoid product/order/ID false positives
-        if (f.hasMixedAlphaNum && !f.hasStrongKeywordLeft && !f.hasStrongKeywordRight) {
+        // Mixed alphanumeric / all-letter codes MUST have close OTP context to avoid product/order/ID/promo false positives
+        val hasCloseAlphaOtpContext = f.hasStrongKeywordLeft ||
+            f.hasStrongKeywordRight ||
+            (f.hasStrongKeywordGlobal && f.nearestStrongKeywordDist <= 28 && (f.hasColonBefore || f.hasSupportingOtpCue))
+        if (f.hasMixedAlphaNum && !hasCloseAlphaOtpContext) {
             return 0.05f
+        }
+        if (f.hasNegativeMessageContext && f.hasMixedAlphaNum && !f.hasSupportingOtpCue) {
+            return 0.03f
         }
 
         // Pure year numbers (e.g., 2026) need explicit immediately adjacent OTP keyword

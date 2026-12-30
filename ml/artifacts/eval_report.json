@@ -28,23 +28,24 @@
     "relativePosition"
   ],
   "dataset": {
-    "total_messages": 7800,
+    "total_messages": 8520,
     "splits": {
       "train": {
-        "total": 5070,
-        "positives": 2535,
-        "negatives": 2535,
-        "unique_template_families": 114,
+        "total": 5538,
+        "positives": 2769,
+        "negatives": 2769,
+        "unique_template_families": 126,
         "by_category": {
           "neg_antifraud": 325,
           "neg_bank_card_txn": 325,
-          "neg_en_ja_receipts_newsletters": 286,
+          "neg_en_ja_receipts_newsletters": 403,
           "neg_express_pickup": 351,
           "neg_misc_service": 260,
           "neg_order_employee_ids": 312,
-          "neg_short_links_promo": 351,
+          "neg_short_links_promo": 468,
           "neg_telecom_bills": 325,
           "pos_en_email_alnum": 234,
+          "pos_en_email_alpha": 234,
           "pos_en_email_numeric": 364,
           "pos_en_sms": 247,
           "pos_ja_otp": 234,
@@ -56,20 +57,21 @@
         }
       },
       "val": {
-        "total": 1170,
-        "positives": 585,
-        "negatives": 585,
-        "unique_template_families": 34,
+        "total": 1278,
+        "positives": 639,
+        "negatives": 639,
+        "unique_template_families": 36,
         "by_category": {
           "neg_antifraud": 75,
           "neg_bank_card_txn": 75,
-          "neg_en_ja_receipts_newsletters": 66,
+          "neg_en_ja_receipts_newsletters": 93,
           "neg_express_pickup": 81,
           "neg_misc_service": 60,
           "neg_order_employee_ids": 72,
-          "neg_short_links_promo": 81,
+          "neg_short_links_promo": 108,
           "neg_telecom_bills": 75,
           "pos_en_email_alnum": 54,
+          "pos_en_email_alpha": 54,
           "pos_en_email_numeric": 84,
           "pos_en_sms": 57,
           "pos_ja_otp": 54,
@@ -81,20 +83,21 @@
         }
       },
       "test": {
-        "total": 1560,
-        "positives": 780,
-        "negatives": 780,
-        "unique_template_families": 39,
+        "total": 1704,
+        "positives": 852,
+        "negatives": 852,
+        "unique_template_families": 43,
         "by_category": {
           "neg_antifraud": 100,
           "neg_bank_card_txn": 100,
-          "neg_en_ja_receipts_newsletters": 88,
+          "neg_en_ja_receipts_newsletters": 124,
           "neg_express_pickup": 108,
           "neg_misc_service": 80,
           "neg_order_employee_ids": 96,
-          "neg_short_links_promo": 108,
+          "neg_short_links_promo": 144,
           "neg_telecom_bills": 100,
           "pos_en_email_alnum": 72,
+          "pos_en_email_alpha": 72,
           "pos_en_email_numeric": 112,
           "pos_en_sms": 76,
           "pos_ja_otp": 72,
@@ -115,57 +118,57 @@
   },
   "candidate_counts": {
     "train": {
-      "total": 6822,
-      "positive": 2535,
-      "negative": 4287
+      "total": 7452,
+      "positive": 2769,
+      "negative": 4683
     },
     "val": {
-      "total": 1675,
-      "positive": 585,
-      "negative": 1090
+      "total": 1684,
+      "positive": 639,
+      "negative": 1045
     },
     "test": {
-      "total": 2141,
-      "positive": 851,
-      "negative": 1290
+      "total": 2215,
+      "positive": 923,
+      "negative": 1292
     }
   },
   "selected_model": "tiny_mlp",
   "exported_model_path": "/Users/brilliant/repo/auto-totp/ml/artifacts/otp_scorer_model.json",
-  "exported_model_size_bytes": 6328,
-  "exported_model_size_kb": 6.18,
+  "exported_model_size_bytes": 6297,
+  "exported_model_size_kb": 6.15,
   "latency": {
-    "python_us_per_candidate": 22.672,
-    "python_ms_per_candidate": 0.022672,
+    "python_us_per_candidate": 25.957,
+    "python_ms_per_candidate": 0.025957,
     "benchmark_iterations": 2000
   },
-  "training_wall_time_sec": 25.7,
+  "training_wall_time_sec": 30.96,
   "models": {
     "heuristic_baseline": {
       "model_type": "heuristic",
       "val": {
         "threshold": 0.62,
         "message_level": {
-          "tp": 543,
+          "tp": 597,
           "fp": 0,
           "fn": 42,
-          "tn": 585,
+          "tn": 639,
           "precision": 1.0,
-          "recall": 0.928205,
-          "f1": 0.962766,
-          "accuracy": 0.964103,
+          "recall": 0.934272,
+          "f1": 0.966019,
+          "accuracy": 0.967136,
           "stage1_recall": 1.0,
           "overall_hard_negative_fpr": 0.0
         },
         "candidate_level": {
-          "tp": 543,
+          "tp": 597,
           "fp": 0,
           "fn": 42,
-          "tn": 1090,
+          "tn": 1045,
           "precision": 1.0,
-          "recall": 0.928205,
-          "f1": 0.962766,
-          "log_loss": 0.031631,
+          "recall": 0.934272,
+          "f1": 0.966019,
+          "log_loss": 0.030875,
           "roc_auc": 1.0
         },
         "hard_negative_fpr_by_category": {
@@ -180,7 +183,7 @@
             "fpr": 0.0
           },
           "neg_en_ja_receipts_newsletters": {
-            "total": 66,
+            "total": 93,
             "false_positives": 0,
             "fpr": 0.0
           },
@@ -200,7 +203,7 @@
             "fpr": 0.0
           },
           "neg_short_links_promo": {
-            "total": 81,
+            "total": 108,
             "false_positives": 0,
             "fpr": 0.0
           },
@@ -212,6 +215,11 @@
         },
         "positive_recall_by_category": {
           "pos_en_email_alnum": {
+            "total": 54,
+            "extracted_exact": 54,
+            "recall": 1.0
+          },
+          "pos_en_email_alpha": {
             "total": 54,
             "extracted_exact": 54,
             "recall": 1.0
@@ -261,26 +269,26 @@
       "test": {
         "threshold": 0.62,
         "message_level": {
-          "tp": 743,
+          "tp": 815,
           "fp": 0,
           "fn": 37,
-          "tn": 780,
+          "tn": 852,
           "precision": 1.0,
-          "recall": 0.952564,
-          "f1": 0.975706,
-          "accuracy": 0.976282,
+          "recall": 0.956573,
+          "f1": 0.977804,
+          "accuracy": 0.978286,
           "stage1_recall": 1.0,
           "overall_hard_negative_fpr": 0.0
         },
         "candidate_level": {
-          "tp": 814,
+          "tp": 886,
           "fp": 0,
           "fn": 37,
-          "tn": 1290,
+          "tn": 1292,
           "precision": 1.0,
-          "recall": 0.956522,
-          "f1": 0.977778,
-          "log_loss": 0.033469,
+          "recall": 0.959913,
+          "f1": 0.979547,
+          "log_loss": 0.047109,
           "roc_auc": 1.0
         },
         "hard_negative_fpr_by_category": {
@@ -295,7 +303,7 @@
             "fpr": 0.0
           },
           "neg_en_ja_receipts_newsletters": {
-            "total": 88,
+            "total": 124,
             "false_positives": 0,
             "fpr": 0.0
           },
@@ -315,7 +323,7 @@
             "fpr": 0.0
           },
           "neg_short_links_promo": {
-            "total": 108,
+            "total": 144,
             "false_positives": 0,
             "fpr": 0.0
           },
@@ -327,6 +335,11 @@
         },
         "positive_recall_by_category": {
           "pos_en_email_alnum": {
+            "total": 72,
+            "extracted_exact": 72,
+            "recall": 1.0
+          },
+          "pos_en_email_alpha": {
             "total": 72,
             "extracted_exact": 72,
             "recall": 1.0
@@ -379,34 +392,34 @@
       "size_bytes": 1263,
       "size_kb": 1.23,
       "latency": {
-        "python_us_per_candidate": 1.967,
-        "python_ms_per_candidate": 0.001967,
+        "python_us_per_candidate": 2.385,
+        "python_ms_per_candidate": 0.002385,
         "benchmark_iterations": 1000
       },
       "val": {
-        "threshold": 0.55,
+        "threshold": 0.38,
         "message_level": {
-          "tp": 543,
+          "tp": 639,
           "fp": 0,
-          "fn": 42,
-          "tn": 585,
+          "fn": 0,
+          "tn": 639,
           "precision": 1.0,
-          "recall": 0.928205,
-          "f1": 0.962766,
-          "accuracy": 0.964103,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
           "stage1_recall": 1.0,
           "overall_hard_negative_fpr": 0.0
         },
         "candidate_level": {
-          "tp": 543,
-          "fp": 0,
-          "fn": 42,
-          "tn": 1090,
-          "precision": 1.0,
-          "recall": 0.928205,
-          "f1": 0.962766,
-          "log_loss": 0.072961,
-          "roc_auc": 0.997234
+          "tp": 639,
+          "fp": 42,
+          "fn": 0,
+          "tn": 1003,
+          "precision": 0.938326,
+          "recall": 1.0,
+          "f1": 0.968182,
+          "log_loss": 0.052649,
+          "roc_auc": 0.999641
         },
         "hard_negative_fpr_by_category": {
           "neg_antifraud": {
@@ -420,7 +433,7 @@
             "fpr": 0.0
           },
           "neg_en_ja_receipts_newsletters": {
-            "total": 66,
+            "total": 93,
             "false_positives": 0,
             "fpr": 0.0
           },
@@ -440,7 +453,7 @@
             "fpr": 0.0
           },
           "neg_short_links_promo": {
-            "total": 81,
+            "total": 108,
             "false_positives": 0,
             "fpr": 0.0
           },
@@ -456,10 +469,15 @@
             "extracted_exact": 54,
             "recall": 1.0
           },
+          "pos_en_email_alpha": {
+            "total": 54,
+            "extracted_exact": 54,
+            "recall": 1.0
+          },
           "pos_en_email_numeric": {
             "total": 84,
-            "extracted_exact": 42,
-            "recall": 0.5
+            "extracted_exact": 84,
+            "recall": 1.0
           },
           "pos_en_sms": {
             "total": 57,
@@ -499,28 +517,28 @@
         }
       },
       "test": {
-        "threshold": 0.55,
+        "threshold": 0.38,
         "message_level": {
-          "tp": 743,
+          "tp": 815,
           "fp": 0,
           "fn": 37,
-          "tn": 780,
+          "tn": 852,
           "precision": 1.0,
-          "recall": 0.952564,
-          "f1": 0.975706,
-          "accuracy": 0.976282,
+          "recall": 0.956573,
+          "f1": 0.977804,
+          "accuracy": 0.978286,
           "stage1_recall": 1.0,
           "overall_hard_negative_fpr": 0.0
         },
         "candidate_level": {
-          "tp": 780,
+          "tp": 886,
           "fp": 0,
-          "fn": 71,
-          "tn": 1290,
+          "fn": 37,
+          "tn": 1292,
           "precision": 1.0,
-          "recall": 0.916569,
-          "f1": 0.956468,
-          "log_loss": 0.050596,
+          "recall": 0.959913,
+          "f1": 0.979547,
+          "log_loss": 0.053143,
           "roc_auc": 1.0
         },
         "hard_negative_fpr_by_category": {
@@ -535,7 +553,7 @@
             "fpr": 0.0
           },
           "neg_en_ja_receipts_newsletters": {
-            "total": 88,
+            "total": 124,
             "false_positives": 0,
             "fpr": 0.0
           },
@@ -555,7 +573,7 @@
             "fpr": 0.0
           },
           "neg_short_links_promo": {
-            "total": 108,
+            "total": 144,
             "false_positives": 0,
             "fpr": 0.0
           },
@@ -571,10 +589,15 @@
             "extracted_exact": 72,
             "recall": 1.0
           },
+          "pos_en_email_alpha": {
+            "total": 72,
+            "extracted_exact": 72,
+            "recall": 1.0
+          },
           "pos_en_email_numeric": {
             "total": 112,
-            "extracted_exact": 75,
-            "recall": 0.669643
+            "extracted_exact": 112,
+            "recall": 1.0
           },
           "pos_en_sms": {
             "total": 76,
@@ -598,8 +621,8 @@
           },
           "pos_zh_sms_app": {
             "total": 112,
-            "extracted_exact": 112,
-            "recall": 1.0
+            "extracted_exact": 75,
+            "recall": 0.669643
           },
           "pos_zh_sms_bank": {
             "total": 112,
@@ -616,37 +639,37 @@
     },
     "gbdt": {
       "model_type": "gbdt",
-      "size_bytes": 17683,
-      "size_kb": 17.27,
+      "size_bytes": 32167,
+      "size_kb": 31.41,
       "latency": {
-        "python_us_per_candidate": 13.079,
-        "python_ms_per_candidate": 0.013079,
+        "python_us_per_candidate": 23.488,
+        "python_ms_per_candidate": 0.023488,
         "benchmark_iterations": 1000
       },
       "val": {
-        "threshold": 0.26,
+        "threshold": 0.32,
         "message_level": {
-          "tp": 585,
+          "tp": 632,
           "fp": 0,
-          "fn": 0,
-          "tn": 585,
+          "fn": 7,
+          "tn": 639,
           "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "accuracy": 1.0,
+          "recall": 0.989045,
+          "f1": 0.994493,
+          "accuracy": 0.994523,
           "stage1_recall": 1.0,
           "overall_hard_negative_fpr": 0.0
         },
         "candidate_level": {
-          "tp": 585,
+          "tp": 632,
           "fp": 0,
-          "fn": 0,
-          "tn": 1090,
+          "fn": 7,
+          "tn": 1045,
           "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "log_loss": 0.04328,
-          "roc_auc": 1.0
+          "recall": 0.989045,
+          "f1": 0.994493,
+          "log_loss": 0.04788,
+          "roc_auc": 0.99956
         },
         "hard_negative_fpr_by_category": {
           "neg_antifraud": {
@@ -660,7 +683,7 @@
             "fpr": 0.0
           },
           "neg_en_ja_receipts_newsletters": {
-            "total": 66,
+            "total": 93,
             "false_positives": 0,
             "fpr": 0.0
           },
@@ -680,7 +703,7 @@
             "fpr": 0.0
           },
           "neg_short_links_promo": {
-            "total": 81,
+            "total": 108,
             "false_positives": 0,
             "fpr": 0.0
           },
@@ -692,6 +715,11 @@
         },
         "positive_recall_by_category": {
           "pos_en_email_alnum": {
+            "total": 54,
+            "extracted_exact": 54,
+            "recall": 1.0
+          },
+          "pos_en_email_alpha": {
             "total": 54,
             "extracted_exact": 54,
             "recall": 1.0
@@ -708,8 +736,8 @@
           },
           "pos_ja_otp": {
             "total": 54,
-            "extracted_exact": 54,
-            "recall": 1.0
+            "extracted_exact": 47,
+            "recall": 0.87037
           },
           "pos_mixed_bilingual": {
             "total": 51,
@@ -739,35 +767,35 @@
         }
       },
       "test": {
-        "threshold": 0.26,
+        "threshold": 0.32,
         "message_level": {
-          "tp": 780,
-          "fp": 33,
-          "fn": 0,
-          "tn": 747,
-          "precision": 0.95941,
-          "recall": 1.0,
-          "f1": 0.979284,
-          "accuracy": 0.978846,
+          "tp": 819,
+          "fp": 0,
+          "fn": 33,
+          "tn": 852,
+          "precision": 1.0,
+          "recall": 0.961268,
+          "f1": 0.980251,
+          "accuracy": 0.980634,
           "stage1_recall": 1.0,
-          "overall_hard_negative_fpr": 0.042308
+          "overall_hard_negative_fpr": 0.0
         },
         "candidate_level": {
-          "tp": 851,
-          "fp": 33,
-          "fn": 0,
-          "tn": 1257,
-          "precision": 0.96267,
-          "recall": 1.0,
-          "f1": 0.98098,
-          "log_loss": 0.037638,
-          "roc_auc": 0.99997
+          "tp": 890,
+          "fp": 0,
+          "fn": 33,
+          "tn": 1292,
+          "precision": 1.0,
+          "recall": 0.964247,
+          "f1": 0.981798,
+          "log_loss": 0.043692,
+          "roc_auc": 1.0
         },
         "hard_negative_fpr_by_category": {
           "neg_antifraud": {
             "total": 100,
-            "false_positives": 33,
-            "fpr": 0.33
+            "false_positives": 0,
+            "fpr": 0.0
           },
           "neg_bank_card_txn": {
             "total": 100,
@@ -775,7 +803,7 @@
             "fpr": 0.0
           },
           "neg_en_ja_receipts_newsletters": {
-            "total": 88,
+            "total": 124,
             "false_positives": 0,
             "fpr": 0.0
           },
@@ -795,7 +823,7 @@
             "fpr": 0.0
           },
           "neg_short_links_promo": {
-            "total": 108,
+            "total": 144,
             "false_positives": 0,
             "fpr": 0.0
           },
@@ -810,6 +838,11 @@
             "total": 72,
             "extracted_exact": 72,
             "recall": 1.0
+          },
+          "pos_en_email_alpha": {
+            "total": 72,
+            "extracted_exact": 39,
+            "recall": 0.541667
           },
           "pos_en_email_numeric": {
             "total": 112,
@@ -856,20 +889,20 @@
     },
     "tiny_mlp": {
       "model_type": "mlp",
-      "size_bytes": 6328,
-      "size_kb": 6.18,
+      "size_bytes": 6297,
+      "size_kb": 6.15,
       "latency": {
-        "python_us_per_candidate": 22.629,
-        "python_ms_per_candidate": 0.022629,
+        "python_us_per_candidate": 23.528,
+        "python_ms_per_candidate": 0.023528,
         "benchmark_iterations": 1000
       },
       "val": {
-        "threshold": 0.51,
+        "threshold": 0.55,
         "message_level": {
-          "tp": 585,
+          "tp": 639,
           "fp": 0,
           "fn": 0,
-          "tn": 585,
+          "tn": 639,
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
@@ -878,14 +911,14 @@
           "overall_hard_negative_fpr": 0.0
         },
         "candidate_level": {
-          "tp": 585,
+          "tp": 639,
           "fp": 0,
           "fn": 0,
-          "tn": 1090,
+          "tn": 1045,
           "precision": 1.0,
           "recall": 1.0,
           "f1": 1.0,
-          "log_loss": 0.026352,
+          "log_loss": 0.020468,
           "roc_auc": 1.0
         },
         "hard_negative_fpr_by_category": {
@@ -900,7 +933,7 @@
             "fpr": 0.0
           },
           "neg_en_ja_receipts_newsletters": {
-            "total": 66,
+            "total": 93,
             "false_positives": 0,
             "fpr": 0.0
           },
@@ -920,7 +953,7 @@
             "fpr": 0.0
           },
           "neg_short_links_promo": {
-            "total": 81,
+            "total": 108,
             "false_positives": 0,
             "fpr": 0.0
           },
@@ -932,6 +965,11 @@
         },
         "positive_recall_by_category": {
           "pos_en_email_alnum": {
+            "total": 54,
+            "extracted_exact": 54,
+            "recall": 1.0
+          },
+          "pos_en_email_alpha": {
             "total": 54,
             "extracted_exact": 54,
             "recall": 1.0
@@ -979,28 +1017,28 @@
         }
       },
       "test": {
-        "threshold": 0.51,
+        "threshold": 0.55,
         "message_level": {
-          "tp": 770,
+          "tp": 852,
           "fp": 0,
-          "fn": 10,
-          "tn": 780,
+          "fn": 0,
+          "tn": 852,
           "precision": 1.0,
-          "recall": 0.987179,
-          "f1": 0.993548,
-          "accuracy": 0.99359,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
           "stage1_recall": 1.0,
           "overall_hard_negative_fpr": 0.0
         },
         "candidate_level": {
-          "tp": 841,
+          "tp": 923,
           "fp": 0,
-          "fn": 10,
-          "tn": 1290,
+          "fn": 0,
+          "tn": 1292,
           "precision": 1.0,
-          "recall": 0.988249,
-          "f1": 0.99409,
-          "log_loss": 0.029967,
+          "recall": 1.0,
+          "f1": 1.0,
+          "log_loss": 0.016404,
           "roc_auc": 1.0
         },
         "hard_negative_fpr_by_category": {
@@ -1015,7 +1053,7 @@
             "fpr": 0.0
           },
           "neg_en_ja_receipts_newsletters": {
-            "total": 88,
+            "total": 124,
             "false_positives": 0,
             "fpr": 0.0
           },
@@ -1035,7 +1073,7 @@
             "fpr": 0.0
           },
           "neg_short_links_promo": {
-            "total": 108,
+            "total": 144,
             "false_positives": 0,
             "fpr": 0.0
           },
@@ -1051,10 +1089,15 @@
             "extracted_exact": 72,
             "recall": 1.0
           },
+          "pos_en_email_alpha": {
+            "total": 72,
+            "extracted_exact": 72,
+            "recall": 1.0
+          },
           "pos_en_email_numeric": {
             "total": 112,
-            "extracted_exact": 102,
-            "recall": 0.910714
+            "extracted_exact": 112,
+            "recall": 1.0
           },
           "pos_en_sms": {
             "total": 76,

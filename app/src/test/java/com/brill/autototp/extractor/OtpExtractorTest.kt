@@ -33,6 +33,8 @@ class OtpExtractorTest {
             Triple("GitHub", "Your GitHub launch code", "Enter verification code 482910 to sign in. Valid for 15 minutes.") to "482910",
             Triple("OpenAI", "您的登录验证码", "您好，您的一次性验证码为：739 204，10分钟内有效，请勿泄露给他人。") to "739204",
             Triple("Cloudflare", "Verification Code", "Use code: A7K9P2 to verify your email address.") to "A7K9P2",
+            Triple("Exa", "Sign in to Exa Dashboard", "Sign in to Exa Dashboard UXBELM Enter this code to sign in as user@example.com Sign in to the Dashboard If you didn't try to log in, you can ignore this email") to "UXBELM",
+            Triple("Workspace", "Sign in to Workspace", "Enter the following code to sign in:\n\nBHTXVM\n\nIf you did not request this, ignore it.") to "BHTXVM",
             Triple("Google", "G-593821 is your Google verification code.", "") to "593821",
             Triple("Nintendo", "認証コードのお知らせ", "ニンテンドーアカウントの認証コードは 618402 です。有効期限は10分です。") to "618402",
             Triple("Notion", "Login code", "Your temporary login code is 291-847. If you didn't request this, ignore it.") to "291847"
@@ -58,7 +60,15 @@ class OtpExtractorTest {
             "【流量提醒】截至12月20日11时24分，您158****2263本月1GB流量日包内流量已用完。",
             "【反诈中心】如有疑问请及时拨打110或96110。",
             "Your Amazon order #482910 has shipped! Total: $1280. Track at https://example.com/t/9K2M4P",
-            "【示例出行】提供一键导航服务，点击查看>https://a.example.com/0x7Arj 拒收请回复R"
+            "【示例出行】提供一键导航服务，点击查看>https://a.example.com/0x7Arj 拒收请回复R",
+            "ACTION REQUIRED: VERIFY YOUR ACCOUNT NOW",
+            "URGENT: YOUR SECURITY CODE HAS EXPIRED. PLEASE REQUEST A NEW ONE.",
+            "Your ACMEHQ verification code has expired. Please request a new one.",
+            "[ACMEHQ] Your verification code has expired.",
+            "ACMEHQ: Your verification code was changed.",
+            "Use this code at checkout: SAVE20 for 20% off! Unsubscribe.",
+            "Enter coupon code: XZPQWK at checkout for 30% off. Unsubscribe.",
+            "Use this code XZPQWK for 30% off! Unsubscribe."
         )
         for (body in negatives) {
             val res = extractor.extract(MessageInput(packageName = smsPkg, text = body))

@@ -217,6 +217,9 @@ class CandidateGenerator:
         "auth code", "authentication code", "confirmation code", "confirm code",
         "access code", "pin code", "2fa code", "otp", "totp",
         "your code is", "use code", "enter code", "code is", "code:",
+        "enter this code", "enter the code", "use this code", "use the code",
+        "following code", "temporary code", "single-use code",
+        "code to sign in", "code to log in", "code to verify",
         # Japanese
         "認証コード", "確認コード", "セキュリティコード", "ワンタイムパスワード", "認証番号",
     )
@@ -237,10 +240,12 @@ class CandidateGenerator:
 
     NEGATIVE_PREFIX_KEYWORDS: Tuple[str, ...] = (
         "尾号", "尾号为", "尾数", "卡号", "账号", "编号", "编号：", "编号:", "工号", "订单号",
-        "单号", "运单号", "凭", "取件码", "取货码", "联系", "请联系", "拨打", "请拨打",
+        "单号", "运单号", "参考号", "流水号", "回单号", "凭", "取件码", "取货码", "联系", "请联系", "拨打", "请拨打",
         "咨询", "致电", "客服", "满", "消费", "充值", "金额", "余额", "¥", "￥", "$",
-        "rmb", "usd", "cny", "order", "order #", "invoice", "tracking", "tel:", "call ",
+        "rmb", "usd", "cny", "order", "order #", "invoice", "tracking", "reference", "tel:", "call ",
         "ext.", "room", "apt", "suite", "zip", "postal",
+        "promo code", "coupon code", "discount code", "voucher code", "referral code",
+        "promo", "coupon", "voucher", "checkout",
     )
 
     NEGATIVE_PREFIX_SEP_CHARS = frozenset(":：-#【[(")
@@ -253,8 +258,58 @@ class CandidateGenerator:
     NEGATIVE_MESSAGE_KEYWORDS: Tuple[str, ...] = (
         "菜鸟驿站", "驿站", "取件", "取货", "快递", "包裹", "顺丰速运", "极兔速递",
         "流量账单", "话费账单", "销卡交易", "抽奖", "福气值", "红包即将过期",
-        "国家反诈中心", "工信部反诈中心", "三不一多", "到期提醒", "流量日包", "流量已用完",
+        "国家反诈中心", "工信部反诈中心", "三不一多", "不会向您索要", "到期提醒", "流量日包", "流量已用完",
         "话费权益", "兑换券", "拒收请回复", "unsubscribe", "shipment", "delivered", "receipt",
+        "promo code", "coupon code", "discount code", "at checkout", "% off", "never ask for",
+    )
+
+    COMMON_ALLCAPS_WORDS = frozenset({
+        # Alerts / headers / statuses
+        "ALERT", "ACTION", "REQUIRED", "URGENT", "NOTICE", "WARNING", "CAUTION", "REMINDER",
+        "IMPORTANT", "UPDATE", "UPDATED", "SUMMARY", "REPORT", "DETAILS", "STATUS", "MESSAGE",
+        "SUBJECT", "PENDING", "FAILED", "FAILURE", "SUCCESS", "COMPLETE", "APPROVED", "DECLINED",
+        "DENIED", "BLOCKED", "LOCKED", "UNLOCK", "ACTIVE", "EXPIRE", "EXPIRES", "EXPIRED",
+        "VALID", "INVALID", "UNKNOWN", "DEFAULT", "ERROR",
+        # Auth / UI / security prose
+        "VERIFY", "VERIFIED", "CONFIRM", "CONFIRMED", "SECURITY", "ACCOUNT", "PASSWORD",
+        "PASSCODE", "LOGIN", "SIGNIN", "SIGNUP", "LOGOUT", "EMAIL", "GMAIL", "INBOX",
+        "RESET", "CHANGE", "CHANGED", "DELETE", "DELETED", "CANCEL", "REMOVE", "REMOVED",
+        "CREATE", "CREATED", "ENABLE", "DISABLE", "IGNORE", "NEVER", "SHARE", "ENTER",
+        "BELOW", "ABOVE", "PLEASE", "CLICK", "BUTTON", "SUBMIT", "CONTINUE", "PROCEED",
+        "RETURN", "FINISH", "PROTECT", "SECURE", "SAFETY", "BACKUP", "RESTORE", "RECOVER",
+        "RECOVERY", "GRANTED", "REVOKED", "REQUEST", "ATTEMPT", "DEVICE", "BROWSER",
+        "DESKTOP", "MOBILE", "SESSION", "DETECTED", "UNUSUAL", "ACTIVITY", "ACCESS",
+        "TOKEN", "SECRET", "PUBLIC", "PRIVATE", "ADMIN", "SYSTEM", "SERVER", "CLIENT",
+        "SUPPORT", "SERVICE", "PRIVACY", "POLICY", "TERMS", "RIGHTS", "RESERVED",
+        "NOREPLY", "UNSUB",
+        # Promo / commerce
+        "ORDER", "TOTAL", "PRICE", "AMOUNT", "BALANCE", "INVOICE", "RECEIPT", "BILLING",
+        "PAYMENT", "REFUND", "CREDIT", "DEBIT", "SHIPPED", "ARRIVED", "PACKAGE", "EXPRESS",
+        "DELIVERY", "TRACKING", "COUPON", "PROMO", "OFFER", "BONUS", "REWARD", "MEMBER",
+        "DISCOUNT", "CHECKOUT", "SHIPPING", "SAVINGS", "SPECIAL", "LIMITED", "FLASH",
+        "TODAY", "WINTER", "SUMMER", "SPRING", "AUTUMN", "WELCOME", "HELLO", "THANK", "THANKS",
+        # Time / common words / major brands
+        "MINUTE", "MINUTES", "HOURS", "SECONDS", "MONDAY", "TUESDAY", "FRIDAY", "SUNDAY",
+        "MARCH", "APRIL", "AUGUST", "GOOGLE", "GITHUB", "APPLE", "AMAZON", "OPENAI",
+        "STRIPE", "PAYPAL", "NOTION", "VERCEL", "CLAUDE", "SLACK", "DISCORD", "CHROME",
+        "SAFARI", "IPHONE", "ANDROID", "WINDOWS", "MACOS", "LINUX", "HTTPS", "LOCAL",
+        "CHINA", "JAPAN", "TOKYO", "COMPANY", "PRODUCT", "PROJECT", "CONTACT", "ADDRESS",
+        "PROFILE", "SETTINGS", "STANDARD", "PREMIUM", "MONTHLY", "WEEKLY", "DAILY", "ANNUAL",
+        "FIRST", "SECOND", "THIRD", "FINAL", "OTHER", "EVERY", "ALWAYS", "BEFORE", "AFTER",
+        "UNTIL", "ABOUT", "UNDER", "AGAIN", "STILL", "WHERE", "WHICH", "WHILE", "WOULD",
+        "COULD", "SHOULD", "THERE", "THEIR", "THESE", "THOSE", "USING", "GIVEN", "TAKEN",
+        "FOUND", "SHOWN", "KNOWN",
+    })
+
+    PREV_WORD_REGEX: re.Pattern[str] = re.compile(r"([A-Za-z]+)[ \t\-/.,!?]*$", re.ASCII)
+    NEXT_WORD_REGEX: re.Pattern[str] = re.compile(r"^[ \t\-/.,!?]*([A-Za-z]+)", re.ASCII)
+    BRAND_MODIFIER_LEFT_REGEX: re.Pattern[str] = re.compile(
+        r"(?:^|\s)(?:your|the|our|my|this|new|for|from|to|at|on|in|via|with)\s+$",
+        re.ASCII,
+    )
+    OTP_NOUN_RIGHT_REGEX: re.Pattern[str] = re.compile(
+        r"^\s+(?:verification|verify|security|login|sign[\s-]?in|one[\s-]?time|passcode|auth|authentication|confirmation|confirm|access|pin|2fa|otp|totp|code)\b",
+        re.ASCII,
     )
 
     COMMON_HOTLINES = frozenset({
@@ -277,16 +332,15 @@ class CandidateGenerator:
         return "".join(chars)
 
     @staticmethod
-    def _find_keyword_positions(lower: str, keywords: Sequence[str]) -> List[int]:
-        positions: List[int] = []
+    def _find_keyword_spans(lower: str, keywords: Sequence[str]) -> List[Tuple[int, int]]:
+        spans: List[Tuple[int, int]] = []
         for kw in keywords:
             kw_len = len(kw)
             idx = lower.find(kw)
             while idx >= 0:
-                positions.append(idx)
-                positions.append(idx + kw_len)
+                spans.append((idx, idx + kw_len))
                 idx = lower.find(kw, idx + kw_len)
-        return positions
+        return spans
 
     def generate(self, message: MessageInput) -> List[OtpCandidate]:
         raw = message.combined_text()
@@ -296,8 +350,8 @@ class CandidateGenerator:
         masked = self.mask_noise(raw)
         lower = masked.lower()
 
-        strong_keyword_positions = self._find_keyword_positions(lower, self.STRONG_OTP_KEYWORDS)
-        has_strong_global = len(strong_keyword_positions) > 0
+        strong_keyword_spans = self._find_keyword_spans(lower, self.STRONG_OTP_KEYWORDS)
+        has_strong_global = len(strong_keyword_spans) > 0
         has_supporting_cue = any(cue in lower for cue in self.SUPPORTING_OTP_CUES)
         has_negative_message = any(kw in lower for kw in self.NEGATIVE_MESSAGE_KEYWORDS)
         has_promo_or_delivery_only = has_negative_message and not has_strong_global
@@ -314,6 +368,7 @@ class CandidateGenerator:
 
             is_g_prefix = g_digits is not None
             is_split_six = split_a is not None and split_b is not None
+            is_all_upper_alpha = False
 
             if is_g_prefix:
                 code = g_digits
@@ -324,10 +379,17 @@ class CandidateGenerator:
             elif alpha_num is not None:
                 has_letter = any(("A" <= ch <= "Z") or ("a" <= ch <= "z") for ch in alpha_num)
                 has_digit = any("0" <= ch <= "9" for ch in alpha_num)
-                if not has_letter or not has_digit:
+                if not has_letter:
                     continue
-                if self.UNIT_TOKEN_REGEX.match(alpha_num):
-                    continue
+                if has_digit:
+                    if self.UNIT_TOKEN_REGEX.match(alpha_num):
+                        continue
+                else:
+                    if not all("A" <= ch <= "Z" for ch in alpha_num):
+                        continue
+                    if alpha_num in self.COMMON_ALLCAPS_WORDS:
+                        continue
+                    is_all_upper_alpha = True
                 code = alpha_num
             else:
                 continue
@@ -341,16 +403,18 @@ class CandidateGenerator:
 
             has_strong_left = any(kw in left_window for kw in self.STRONG_OTP_KEYWORDS)
             has_strong_right = any(kw in right_window for kw in self.STRONG_OTP_KEYWORDS)
-            if strong_keyword_positions:
+            if strong_keyword_spans:
                 nearest_dist = min(
-                    min(abs(start - pos), abs(end - pos))
-                    for pos in strong_keyword_positions
+                    min(
+                        abs(start - kw_start),
+                        abs(start - kw_end),
+                        abs(end - kw_start),
+                        abs(end - kw_end),
+                    )
+                    for kw_start, kw_end in strong_keyword_spans
                 )
             else:
                 nearest_dist = 999
-
-            local_slice = raw[max(0, start - 14):min(raw_len, end + 14)]
-            has_reply_confirm = self.REPLY_CONFIRM_REGEX.search(local_slice) is not None
 
             prev_char = raw[start - 1] if start > 0 else " "
             next_char = raw[end] if end < raw_len else " "
@@ -358,6 +422,80 @@ class CandidateGenerator:
 
             trimmed_left = raw[max(0, start - 6):start].rstrip()
             has_colon_before = trimmed_left.endswith(":") or trimmed_left.endswith("：")
+
+            if is_all_upper_alpha:
+                if start == 0:
+                    line_start = 0
+                else:
+                    nl_prev = raw.rfind("\n", 0, start)
+                    line_start = 0 if nl_prev < 0 else nl_prev + 1
+                nl_next = raw.find("\n", end)
+                line_end = raw_len if nl_next < 0 else nl_next
+                line_trimmed = raw[line_start:line_end].strip()
+                if (
+                    len(line_trimmed) >= 2
+                    and line_trimmed[0] in self.LEFT_BRACKETS
+                    and line_trimmed[-1] in self.RIGHT_BRACKETS
+                ):
+                    unwrapped_line = line_trimmed[1:-1].strip()
+                else:
+                    unwrapped_line = line_trimmed
+                is_standalone_line = unwrapped_line == code
+
+                if not has_strong_left and not has_strong_right and not (
+                    has_strong_global and (has_colon_before or is_standalone_line)
+                ):
+                    continue
+
+                trimmed_right = raw[end:min(raw_len, end + 4)].lstrip()
+                if trimmed_right.startswith(":") or trimmed_right.startswith("："):
+                    continue
+
+                if start <= 2 and has_bracket:
+                    continue
+
+                prev_same_line = raw[line_start:start].rstrip()
+                if prev_same_line.endswith(":") or prev_same_line.endswith("："):
+                    prev_word = None
+                else:
+                    pm = self.PREV_WORD_REGEX.search(prev_same_line)
+                    prev_word = pm.group(1) if pm else None
+
+                next_same_line = raw[end:line_end].lstrip()
+                nm = self.NEXT_WORD_REGEX.search(next_same_line)
+                next_word = nm.group(1) if nm else None
+
+                prev_is_all_caps = (
+                    prev_word is not None
+                    and len(prev_word) >= 2
+                    and all("A" <= ch <= "Z" for ch in prev_word)
+                )
+                next_is_all_caps = (
+                    next_word is not None
+                    and len(next_word) >= 2
+                    and all("A" <= ch <= "Z" for ch in next_word)
+                )
+                strong_ends_immediately_before = any(
+                    0 <= (start - kw_end) <= 3 for _, kw_end in strong_keyword_spans
+                )
+                strong_starts_immediately_after = any(
+                    0 <= (kw_start - end) <= 3 for kw_start, _ in strong_keyword_spans
+                )
+                if prev_is_all_caps and next_is_all_caps:
+                    continue
+                if prev_is_all_caps and len(prev_word) >= 3 and not strong_ends_immediately_before:  # type: ignore[arg-type]
+                    continue
+                if next_is_all_caps and len(next_word) >= 3 and not strong_starts_immediately_after:  # type: ignore[arg-type]
+                    continue
+
+                if (
+                    self.BRAND_MODIFIER_LEFT_REGEX.search(left_window) is not None
+                    and self.OTP_NOUN_RIGHT_REGEX.search(right_window) is not None
+                ):
+                    continue
+
+            local_slice = raw[max(0, start - 14):min(raw_len, end + 14)]
+            has_reply_confirm = self.REPLY_CONFIRM_REGEX.search(local_slice) is not None
 
             has_neg_prefix = False
             for kw in self.NEGATIVE_PREFIX_KEYWORDS:
@@ -440,8 +578,19 @@ class HeuristicCandidateScorer:
         if f.has_promo_or_delivery_only and not f.has_reply_confirm_cue:
             return 0.02
 
-        if f.has_mixed_alpha_num and not f.has_strong_keyword_left and not f.has_strong_keyword_right:
+        has_close_alpha_otp_context = (
+            f.has_strong_keyword_left
+            or f.has_strong_keyword_right
+            or (
+                f.has_strong_keyword_global
+                and f.nearest_strong_keyword_dist <= 28
+                and (f.has_colon_before or f.has_supporting_otp_cue)
+            )
+        )
+        if f.has_mixed_alpha_num and not has_close_alpha_otp_context:
             return 0.05
+        if f.has_negative_message_context and f.has_mixed_alpha_num and not f.has_supporting_otp_cue:
+            return 0.03
 
         if f.looks_like_year and not f.has_strong_keyword_left and not f.has_strong_keyword_right:
             return 0.03

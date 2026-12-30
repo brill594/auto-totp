@@ -135,6 +135,40 @@ class TestFeatureParity(unittest.TestCase):
         self.assertFalse(c3[0].features.is_all_digits)
         self.assertTrue(c3[0].features.has_colon_before)
 
+        # All-uppercase alphabetic English OTP (Exa style) recalled with right-context keyword
+        c4 = self.gen.generate(
+            MessageInput(
+                GMAIL_PKG,
+                sender="Exa",
+                title="Exa",
+                text="Sign in to Exa Dashboard",
+                big_text=(
+                    "Sign in to Exa Dashboard\n"
+                    "Sign in to Exa Dashboard UXBELM Enter this code to sign in as user@example.com "
+                    "Sign in to the Dashboard If you didn't try to log in, you can ignore this email"
+                ),
+            )
+        )
+        self.assertEqual([c.code for c in c4], ["UXBELM"])
+        self.assertTrue(c4[0].features.has_mixed_alpha_num)
+        self.assertTrue(c4[0].features.has_strong_keyword_right)
+        self.assertEqual(c4[0].features.nearest_strong_keyword_dist, 1)
+        self.assertTrue(c4[0].features.has_supporting_otp_cue)
+
+        # ALL-CAPS headers / expired alerts / brand-before-keyword do NOT emit false candidates
+        for noise_text in (
+            "ACTION REQUIRED: VERIFY YOUR ACCOUNT NOW",
+            "URGENT: YOUR SECURITY CODE HAS EXPIRED. PLEASE REQUEST A NEW ONE.",
+            "Your ACMEHQ verification code has expired. Please request a new one.",
+            "[ACMEHQ] Your verification code has expired.",
+            "ACMEHQ: Your verification code was changed.",
+        ):
+            self.assertEqual(
+                self.gen.generate(MessageInput(GMAIL_PKG, big_text=noise_text)),
+                [],
+                f"Unexpected candidate on ALL-CAPS noise: {noise_text}",
+            )
+
     def test_exact_feature_values_on_complex_messages(self) -> None:
         # Bank SMS with OTP + hotline
         msg = MessageInput(SMS_PKG, text="【示例银行】验证码821533，您正在登录网银，如非本人操作，请联系95555。")
@@ -350,6 +384,19 @@ class TestRealWorldRegression(unittest.TestCase):
             ("GitHub", "Your GitHub launch code", "Enter verification code 482910 to sign in. Valid for 15 minutes.", "482910"),
             ("OpenAI", "您的登录验证码", "您好，您的一次性验证码为：739 204，10分钟内有效，请勿泄露给他人。", "739204"),
             ("Cloudflare", "Verification Code", "Use code: A7K9P2 to verify your email address.", "A7K9P2"),
+            (
+                "Exa",
+                "Sign in to Exa Dashboard",
+                "Sign in to Exa Dashboard UXBELM Enter this code to sign in as user@example.com "
+                "Sign in to the Dashboard If you didn't try to log in, you can ignore this email",
+                "UXBELM",
+            ),
+            (
+                "Workspace",
+                "Sign in to Workspace",
+                "Enter the following code to sign in:\n\nBHTXVM\n\nIf you did not request this, ignore it.",
+                "BHTXVM",
+            ),
             ("Google", "G-593821 is your Google verification code.", "", "593821"),
             ("Nintendo", "認証コードのお知らせ", "ニンテンドーアカウントの認証コードは 618402 です。有効期限は10分です。", "618402"),
             ("Notion", "Login code", "Your temporary login code is 291-847. If you didn't request this, ignore it.", "291847"),
@@ -379,6 +426,14 @@ class TestRealWorldRegression(unittest.TestCase):
             "【示例银行】反诈提示：我行工作人员绝不会向您索要短信验证码或支付密码，详询95555或96110。",
             "【国家反诈中心】警惕冒充客服索要验证码，若接到40081234等陌生来电要求转账请牢记三不一多。",
             "【示例银行】您的电子回单参考号543105已生成，消费金额已入账。安全提示：我行绝不会向您索要短信验证码，切勿泄露。",
+            "ACTION REQUIRED: VERIFY YOUR ACCOUNT NOW",
+            "URGENT: YOUR SECURITY CODE HAS EXPIRED. PLEASE REQUEST A NEW ONE.",
+            "Your ACMEHQ verification code has expired. Please request a new one.",
+            "[ACMEHQ] Your verification code has expired.",
+            "ACMEHQ: Your verification code was changed.",
+            "Use this code at checkout: SAVE20 for 20% off! Unsubscribe.",
+            "Enter coupon code: XZPQWK at checkout for 30% off. Unsubscribe.",
+            "Use this code XZPQWK for 30% off! Unsubscribe.",
         ]
         for body in negatives:
             res = self._extract(MessageInput(SMS_PKG, text=body))

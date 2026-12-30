@@ -79,6 +79,16 @@ SHORT_DOMAINS = (
 )
 
 ALNUM_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+ALPHA_UPPER_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+
+
+def _rand_upper_alpha(rng: random.Random, length: int = 6, avoid: Sequence[str] = ()) -> str:
+    avoid_set = set(avoid)
+    for _ in range(50):
+        code = "".join(rng.choice(ALPHA_UPPER_CHARS) for _ in range(length))
+        if code not in avoid_set:
+            return code
+    return "UXBELM"[:length]
 
 
 def _rand_digits(rng: random.Random, length: int, avoid: Sequence[str] = ()) -> str:
@@ -707,6 +717,79 @@ def _pos_en_email_alnum_families() -> List[Tuple[str, TemplateFn]]:
     ]
 
 
+def _pos_en_email_alpha_families() -> List[Tuple[str, TemplateFn]]:
+    """All-uppercase alphabetic English OTP emails (e.g. Exa Dashboard sign-in codes)."""
+
+    def f01(r: random.Random):
+        c = _rand_upper_alpha(r, 6)
+        svc = r.choice(EN_SERVICES)
+        body = (
+            f"Sign in to {svc} Dashboard {c} Enter this code to sign in as user@example.com "
+            f"Sign in to the Dashboard If you didn't try to log in, you can ignore this email"
+        )
+        return MessageInput(_pick_email_pkg(r), title=f"Sign in to {svc} Dashboard", big_text=body, sender=svc), c
+
+    def f02(r: random.Random):
+        c = _rand_upper_alpha(r, 6)
+        svc = r.choice(EN_SERVICES)
+        body = f"Enter this code to sign in to {svc}:\n\n{c}\n\nValid for 10 minutes. Never share this code."
+        return MessageInput(_pick_email_pkg(r), title=f"{svc} sign-in code", big_text=body, sender=svc), c
+
+    def f03(r: random.Random):
+        c = _rand_upper_alpha(r, 6)
+        svc = r.choice(EN_SERVICES)
+        body = f"{c} is your {svc} login code. Enter the code in your browser to continue."
+        return MessageInput(_pick_email_pkg(r), title=f"Your {svc} login code", big_text=body, sender=svc), c
+
+    def f04(r: random.Random):
+        c = _rand_upper_alpha(r, 6)
+        svc = r.choice(EN_SERVICES)
+        yr = _rand_year(r)
+        body = f"Your verification code is: {c}\nUse this code to verify your email address.\n© {yr} {svc}"
+        return MessageInput(_pick_email_pkg(r), title="Verification Code", big_text=body, sender=svc), c
+
+    def f05(r: random.Random):
+        c = _rand_upper_alpha(r, 6)
+        svc = r.choice(EN_SERVICES)
+        body = f"Hi,\nUse the following code to sign in to {svc}:\n\n{c}\n\nExpires in 15 minutes."
+        return MessageInput(_pick_email_pkg(r), title=f"Sign in to {svc}", big_text=body, sender=svc), c
+
+    def f06(r: random.Random):
+        c = _rand_upper_alpha(r, 5)
+        svc = r.choice(EN_SERVICES)
+        body = f"Security code: {c}\nIf you did not request this, you can safely ignore this email."
+        return MessageInput(_pick_email_pkg(r), title=f"{svc} Security Code", big_text=body, sender=svc), c
+
+    def f07(r: random.Random):
+        c = _rand_upper_alpha(r, 7)
+        svc = r.choice(EN_SERVICES)
+        body = f"One-time code for {svc}: {c}. Enter this code to confirm your account."
+        return MessageInput(_pick_email_pkg(r), title="One-time code", big_text=body, sender=svc), c
+
+    def f08(r: random.Random):
+        c = _rand_upper_alpha(r, 6)
+        svc = r.choice(EN_SERVICES)
+        body = f"OTP: {c} (valid for 5 minutes). Do not share this code with anyone."
+        return MessageInput(_pick_email_pkg(r), title=f"{svc} OTP", big_text=body, sender=svc), c
+
+    def f09(r: random.Random):
+        c = _rand_upper_alpha(r, 8)
+        svc = r.choice(EN_SERVICES)
+        body = f"Your temporary code is [{c}]. Use this code to log in to {svc}."
+        return MessageInput(_pick_email_pkg(r), title=f"{svc} temporary code", big_text=body, sender=svc), c
+
+    def f10(r: random.Random):
+        c = _rand_upper_alpha(r, 6)
+        svc = r.choice(EN_SERVICES)
+        body = f"{svc} Login\n{c}\nUse the code above to verify your identity. Valid for 10 minutes."
+        return MessageInput(_pick_email_pkg(r), title=f"Sign in to {svc}", big_text=body, sender=svc), c
+
+    return [
+        (f"pos_en_email_alpha_f{i:02d}", fn)
+        for i, fn in enumerate([f01, f02, f03, f04, f05, f06, f07, f08, f09, f10], 1)
+    ]
+
+
 def _pos_en_sms_families() -> List[Tuple[str, TemplateFn]]:
     def f01(r: random.Random):
         c = _rand_digits(r, 6)
@@ -768,9 +851,21 @@ def _pos_en_sms_families() -> List[Tuple[str, TemplateFn]]:
         t = f"G-{c} is your verification code. Don't share your code with anyone."
         return MessageInput(_pick_email_pkg(r), title=f"G-{c} is your Google verification code.", sender="Google"), c
 
+    def f11(r: random.Random):
+        c = _rand_digits(r, 6)
+        svc = r.choice(EN_SERVICES)
+        t = f"{c} is your {svc} verification code. Do not share this code with anyone."
+        return MessageInput(_pick_sms_pkg(r), text=t, sender=svc), c
+
+    def f12(r: random.Random):
+        c = _rand_digits(r, 6)
+        svc = r.choice(EN_SERVICES)
+        t = f"{c} - enter this code to sign in to {svc}. Expires in 5 minutes."
+        return MessageInput(_pick_sms_pkg(r), text=t, sender=svc), c
+
     return [
         (f"pos_en_sms_f{i:02d}", fn)
-        for i, fn in enumerate([f01, f02, f03, f04, f05, f06, f07, f08, f09, f10], 1)
+        for i, fn in enumerate([f01, f02, f03, f04, f05, f06, f07, f08, f09, f10, f11, f12], 1)
     ]
 
 
@@ -1049,9 +1144,41 @@ def _neg_short_links_promo_families() -> List[Tuple[str, TemplateFn]]:
         t = f"【{app}】恭喜获得{num}元满减红包即将过期，快戳 {url} 领取！拒收请回复R"
         return MessageInput(_pick_sms_pkg(r), text=t, sender=app), None
 
+    def f11(r: random.Random):
+        # English promo/coupon email with "use this code" + checkout/discount context
+        ret = r.choice(EN_RETAILERS)
+        code = _rand_alnum(r, 6)
+        pct = r.choice(["15", "20", "25", "30"])
+        body = f"Limited offer at {ret}! Use this code at checkout: {code} for {pct}% off your order. Unsubscribe."
+        return MessageInput(_pick_email_pkg(r), title=f"Save {pct}% at {ret}!", big_text=body, sender=ret), None
+
+    def f12(r: random.Random):
+        # English coupon email with all-uppercase alphabetic promo code
+        ret = r.choice(EN_RETAILERS)
+        code = _rand_upper_alpha(r, 6)
+        pct = r.choice(["10", "20", "30", "40"])
+        body = f"Members-only sale! Enter coupon code: {code} at checkout for {pct}% off today. Unsubscribe."
+        return MessageInput(_pick_email_pkg(r), title="Exclusive Coupon Inside", big_text=body, sender=ret), None
+
+    def f13(r: random.Random):
+        # English bare promo code email ("Use this code <ALPHA> for 25% off! Unsubscribe.")
+        ret = r.choice(EN_RETAILERS)
+        code = _rand_upper_alpha(r, 6)
+        pct = r.choice(["15", "20", "25", "35"])
+        body = f"Flash deal from {ret}! Use this code {code} for {pct}% off your cart today only. Unsubscribe."
+        return MessageInput(_pick_email_pkg(r), title=f"{ret} Flash Deal", big_text=body, sender=ret), None
+
+    def f14(r: random.Random):
+        # English promo code with mixed alphanumeric + "promo code" prefix
+        ret = r.choice(EN_RETAILERS)
+        code = _rand_alnum(r, 6)
+        pct = r.choice(["20", "25", "30"])
+        body = f"Enjoy {pct}% off! Enter promo code {code} at checkout before midnight. Unsubscribe."
+        return MessageInput(_pick_email_pkg(r), title=f"Your {ret} Promo Code", big_text=body, sender=ret), None
+
     return [
         (f"neg_promo_link_f{i:02d}", fn)
-        for i, fn in enumerate([f01, f02, f03, f04, f05, f06, f07, f08, f09, f10], 1)
+        for i, fn in enumerate([f01, f02, f03, f04, f05, f06, f07, f08, f09, f10, f11, f12, f13, f14], 1)
     ]
 
 
@@ -1439,9 +1566,21 @@ def _neg_en_ja_receipts_newsletters_families() -> List[Tuple[str, TemplateFn]]:
         body = f"Item part {part} is back in stock and ready for shipment. Click {_rand_url(r, True)} to view. Unsubscribe."
         return MessageInput(_pick_email_pkg(r), title="Back in stock alert", big_text=body, sender=ret), None
 
+    def f13(r: random.Random):
+        # ALL-CAPS security/expired-code alert with no actual OTP token
+        brand = r.choice(["ACMEHQ", "KESTREL", "NORTHST", "BLUEJAY"])
+        body = f"URGENT: YOUR {brand} SECURITY CODE HAS EXPIRED. PLEASE REQUEST A NEW ONE."
+        return MessageInput(_pick_email_pkg(r), title="ACTION REQUIRED: VERIFY YOUR ACCOUNT", big_text=body, sender=brand), None
+
+    def f14(r: random.Random):
+        # Brand name in ALL CAPS right before "verification code" + expired notice
+        brand = r.choice(["ACMEHQ", "KESTREL", "QDRANT", "WORKOS"])
+        body = f"Your {brand} verification code has expired. If you didn't request this, ignore this email."
+        return MessageInput(_pick_email_pkg(r), title=f"{brand}: Security Notice", big_text=body, sender=brand), None
+
     return [
         (f"neg_en_ja_mail_f{i:02d}", fn)
-        for i, fn in enumerate([f01, f02, f03, f04, f05, f06, f07, f08, f09, f10, f11, f12], 1)
+        for i, fn in enumerate([f01, f02, f03, f04, f05, f06, f07, f08, f09, f10, f11, f12, f13, f14], 1)
     ]
 
 
@@ -1519,17 +1658,18 @@ CATEGORY_SPECS: List[Tuple[str, bool, str, int, Callable[[], List[Tuple[str, Tem
     ("pos_zh_email", True, "zh", 420, _pos_zh_email_families),
     ("pos_en_email_numeric", True, "en", 560, _pos_en_email_numeric_families),
     ("pos_en_email_alnum", True, "en", 360, _pos_en_email_alnum_families),
+    ("pos_en_email_alpha", True, "en", 360, _pos_en_email_alpha_families),
     ("pos_en_sms", True, "en", 380, _pos_en_sms_families),
     ("pos_ja_otp", True, "ja", 360, _pos_ja_otp_families),
     ("pos_mixed_bilingual", True, "mixed", 340, _pos_mixed_bilingual_families),
-    # Hard negatives (total 3,900 -> grand total 7,800 messages!)
+    # Hard negatives (total 4,260 -> balanced 50/50 with 4,260 positives!)
     ("neg_express_pickup", False, "zh", 540, _neg_express_pickup_families),
-    ("neg_short_links_promo", False, "zh", 540, _neg_short_links_promo_families),
+    ("neg_short_links_promo", False, "zh", 720, _neg_short_links_promo_families),
     ("neg_bank_card_txn", False, "zh", 500, _neg_bank_card_txn_families),
     ("neg_telecom_bills", False, "zh", 500, _neg_telecom_bills_families),
     ("neg_antifraud", False, "zh", 500, _neg_antifraud_families),
     ("neg_order_employee_ids", False, "mixed", 480, _neg_order_employee_ids_families),
-    ("neg_en_ja_receipts_newsletters", False, "mixed", 440, _neg_en_ja_receipts_newsletters_families),
+    ("neg_en_ja_receipts_newsletters", False, "mixed", 620, _neg_en_ja_receipts_newsletters_families),
     ("neg_misc_service", False, "zh", 400, _neg_misc_service_families),
 ]
 

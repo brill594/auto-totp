@@ -29,7 +29,7 @@ class MlCandidateScorerTest {
         assertEquals("v1_24f", scorer.schemaVersion)
         assertEquals("mlp", scorer.modelType)
         assertEquals(24, scorer.hiddenDim)
-        assertEquals(0.51f, scorer.threshold, 1e-6f)
+        assertEquals(0.55f, scorer.threshold, 1e-6f)
     }
 
     @Test
@@ -71,49 +71,56 @@ class MlCandidateScorerTest {
             MessageInput(
                 packageName = smsPkg,
                 text = "【示例银行】验证码821533，您正在登录网银，如非本人操作，请联系95555。"
-            ) to listOf("821533" to 0.99727061f, "95555" to 0.00190015f),
+            ) to listOf("821533" to 0.99953327f, "95555" to 0.00414225f),
             MessageInput(
                 packageName = gmailPkg,
                 sender = "GitHub",
                 title = "Your GitHub launch code",
                 bigText = "Enter verification code 482910 to sign in. Valid for 15 minutes."
-            ) to listOf("482910" to 0.99267462f),
+            ) to listOf("482910" to 0.99889627f),
             MessageInput(
                 packageName = gmailPkg,
                 sender = "Cloudflare",
                 title = "Verification Code",
                 bigText = "Use code: A7K9P2 to verify your email address."
-            ) to listOf("A7K9P2" to 0.99986202f),
+            ) to listOf("A7K9P2" to 0.99851121f),
+            MessageInput(
+                packageName = gmailPkg,
+                sender = "Exa",
+                title = "Exa",
+                text = "Sign in to Exa Dashboard",
+                bigText = "Sign in to Exa Dashboard\nSign in to Exa Dashboard UXBELM Enter this code to sign in as user@example.com Sign in to the Dashboard If you didn't try to log in, you can ignore this email"
+            ) to listOf("UXBELM" to 0.97771862f),
             MessageInput(
                 packageName = gmailPkg,
                 sender = "Nintendo",
                 title = "認証コードのお知らせ",
                 bigText = "ニンテンドーアカウントの認証コードは 618402 です。有効期限は10分です。"
-            ) to listOf("618402" to 0.99232462f),
+            ) to listOf("618402" to 0.99881674f),
             MessageInput(
                 packageName = gmailPkg,
                 sender = "Notion",
                 title = "Login code",
                 bigText = "Your temporary login code is 291-847. If you didn't request this, ignore it."
-            ) to listOf("291847" to 0.9999052f),
+            ) to listOf("291847" to 0.99966446f),
             MessageInput(
                 packageName = gmailPkg,
                 sender = "Google",
                 title = "G-593821 is your Google verification code.",
                 bigText = ""
-            ) to listOf("593821" to 0.99365003f),
+            ) to listOf("593821" to 0.99573841f),
             MessageInput(
                 packageName = smsPkg,
                 text = "您尾号为3431的借记卡已于 2026-12-22 21:59 办理了销卡交易，感谢您的使用。【示例银行】"
-            ) to listOf("3431" to 0.00004679f),
+            ) to listOf("3431" to 0.00006419f),
             MessageInput(
                 packageName = smsPkg,
                 text = "【反诈中心】如有疑问请及时拨打110或96110。"
-            ) to listOf("96110" to 0.00008312f),
+            ) to listOf("96110" to 0.00015471f),
             MessageInput(
                 packageName = smsPkg,
                 text = "Your Amazon order #482910 has shipped! Total: $1280. Track at https://example.com/t/9K2M4P"
-            ) to listOf("482910" to 0.00147011f, "1280" to 0.00012123f)
+            ) to listOf("482910" to 0.00372257f, "1280" to 0.00022802f)
         )
 
         for ((msg, expectedList) in referenceCases) {
@@ -154,6 +161,8 @@ class MlCandidateScorerTest {
             Triple("GitHub", "Your GitHub launch code", "Enter verification code 482910 to sign in. Valid for 15 minutes.") to "482910",
             Triple("OpenAI", "您的登录验证码", "您好，您的一次性验证码为：739 204，10分钟内有效，请勿泄露给他人。") to "739204",
             Triple("Cloudflare", "Verification Code", "Use code: A7K9P2 to verify your email address.") to "A7K9P2",
+            Triple("Exa", "Sign in to Exa Dashboard", "Sign in to Exa Dashboard UXBELM Enter this code to sign in as user@example.com Sign in to the Dashboard If you didn't try to log in, you can ignore this email") to "UXBELM",
+            Triple("Workspace", "Sign in to Workspace", "Enter the following code to sign in:\n\nBHTXVM\n\nIf you did not request this, ignore it.") to "BHTXVM",
             Triple("Google", "G-593821 is your Google verification code.", "") to "593821",
             Triple("Nintendo", "認証コードのお知らせ", "ニンテンドーアカウントの認証コードは 618402 です。有効期限は10分です。") to "618402",
             Triple("Notion", "Login code", "Your temporary login code is 291-847. If you didn't request this, ignore it.") to "291847"
@@ -178,7 +187,15 @@ class MlCandidateScorerTest {
             "【流量提醒】截至12月20日11时24分，您158****2263本月1GB流量日包内流量已用完。",
             "【反诈中心】如有疑问请及时拨打110或96110。",
             "Your Amazon order #482910 has shipped! Total: $1280. Track at https://example.com/t/9K2M4P",
-            "【示例出行】提供一键导航服务，点击查看>https://a.example.com/0x7Arj 拒收请回复R"
+            "【示例出行】提供一键导航服务，点击查看>https://a.example.com/0x7Arj 拒收请回复R",
+            "ACTION REQUIRED: VERIFY YOUR ACCOUNT NOW",
+            "URGENT: YOUR SECURITY CODE HAS EXPIRED. PLEASE REQUEST A NEW ONE.",
+            "Your ACMEHQ verification code has expired. Please request a new one.",
+            "[ACMEHQ] Your verification code has expired.",
+            "ACMEHQ: Your verification code was changed.",
+            "Use this code at checkout: SAVE20 for 20% off! Unsubscribe.",
+            "Enter coupon code: XZPQWK at checkout for 30% off. Unsubscribe.",
+            "Use this code XZPQWK for 30% off! Unsubscribe."
         )
         for (body in hardNegatives) {
             val res = extractor.extract(MessageInput(packageName = smsPkg, text = body))
